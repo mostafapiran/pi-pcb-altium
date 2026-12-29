@@ -1,0 +1,9 @@
+{
+  "schema": "pi-pcb/profile/1",
+  "fab": "jlcpcb-2layer",
+  "nets": {
+    "+5V": {
+      "current": 1.6
+    }
+  }
+}

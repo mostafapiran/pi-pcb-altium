@@ -1,0 +1,32 @@
+# Push a tag v<version> (VERSION in PiPCB/run_review.py) to publish the archive.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: The tag names the version
+        run: |
+          grep -q "^VERSION = \"${TAG#v}\"" PiPCB/run_review.py
+      - run: python -m unittest discover -s tests
+      - run: python tools/build_package.py
+      - name: Publish
+        run: |
+          gh release create "$TAG" dist/PiPCB-Altium-*.zip --title "Pi PCB for Altium ${TAG#v}" --notes-file CHANGELOG.md

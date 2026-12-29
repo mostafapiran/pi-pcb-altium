@@ -1,0 +1,769 @@
+{
+ "schema": "pi-pcb/limits/1",
+ "about": "Numbers the checks compare against, each with the document it comes from. 'access' says how it was read: 'primary, free to read' was opened directly; 'secondary' comes from a public document that reproduces a standard which is sold; 'engineering' is a judgement of this project without a standard behind it. None of them replaces the standard your product falls under.",
+ "limits": {
+  "ipc2152.fit": {
+   "quantity": "Track current for a temperature rise in still air",
+   "formula": "dT = K * I^a * W^b * Th^c (W and Th in mil)",
+   "external": {
+    "K": 215.3,
+    "a": 2.0,
+    "b": -1.15,
+    "c": -1.0
+   },
+   "internal": [
+    {
+     "copper_um": 17.5,
+     "K": 120.0,
+     "a": 2.0,
+     "b": -1.1,
+     "c": -1.52
+    },
+    {
+     "copper_um": 35.0,
+     "K": 200.0,
+     "a": 1.9,
+     "b": -1.1,
+     "c": -1.52
+    },
+    {
+     "copper_um": 70.0,
+     "K": 300.0,
+     "a": 2.0,
+     "b": -1.15,
+     "c": -1.52
+    },
+    {
+     "copper_um": 105.0,
+     "K": 262.5,
+     "a": 1.9,
+     "b": -1.15,
+     "c": -1.52
+    }
+   ],
+   "source": {
+    "document": "KiCad PCB Calculator, track width formula (Brooks and Adam fit to IPC-2152)",
+    "edition": "master, read 2026-12-28",
+    "locator": "tracks_width_versus_current_formula.md",
+    "access": "secondary",
+    "url": "https://github.com/KiCad/kicad-source-mirror/blob/master/pcb_calculator/tracks_width_versus_current_formula.md"
+   }
+  },
+  "ipc2152.vacuum": {
+   "quantity": "Track current for a temperature rise in vacuum or without convection",
+   "formula": "I = k0 * dT^k1 * (1550 * A)^(m0 * dT^m1) (A in mm2)",
+   "k0": 0.0756,
+   "k1": 0.4375,
+   "m0": 0.5,
+   "m1": 0.0301,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "annex D.2, fit of IPC-2152 figure 5-14; checked against example D.1.3, p. 184",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ipc2221.current": {
+   "quantity": "Track current, superseded chart fit",
+   "formula": "I = k * dT^0.44 * A^0.725 (A in mil2)",
+   "external_k": 0.048,
+   "internal_k": 0.024,
+   "source": {
+    "document": "IPC-2221A chart fit",
+    "edition": "superseded by IPC-2152",
+    "locator": "ECSS-Q-ST-70-12C Rev.1 annex D.1.1 calls it superseded, p. 182",
+    "access": "secondary",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf"
+   }
+  },
+  "ecss.temperature_rise": {
+   "quantity": "Temperature rise of a track over the laminate",
+   "unit": "C",
+   "shall": 10,
+   "should": 5,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "13.6.2a-b (ECSS-Q-ST-70-12_1200240 and _1200467), p. 112",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.via_as_track": {
+   "quantity": "A via is rated as a track with the same copper cross-section",
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "13.6.3f, after IPC-2152 A.3.4 (ECSS-Q-ST-70-12_1200246), p. 114",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.short_way": {
+   "quantity": "Current rating of a via that joins a copper plane, and of a track under 2 mm between wider copper",
+   "factor": 5,
+   "max_length_mm": 2.0,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "13.6.4.2c and d (ECSS-Q-ST-70-12_1200470 and _1200471), p. 115. The clause names a track from a via to a plane; this project applies it to any neck of that length between wider copper, because the heat leaves through the ends",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.parallel_tracks": {
+   "quantity": "Tracks closer than this heat as one conductor",
+   "unit": "mm",
+   "value": 25,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "13.6.3g (ECSS-Q-ST-70-12_1200247), p. 114",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ipc2221c.spacing": {
+   "quantity": "Conductor spacing by voltage (DC or AC peak)",
+   "unit": "mm",
+   "columns": {
+    "B1": "internal conductors",
+    "B2": "external, uncoated, up to 3050 m",
+    "B3": "external, uncoated, above 3050 m",
+    "B4": "external, permanent polymer coating (solder mask)",
+    "B5": "external, conformal coating",
+    "A6": "component lead or termination, conformal coating",
+    "A7": "component lead or termination, uncoated, up to 3050 m",
+    "A8": "component lead or termination, uncoated, above 3050 m"
+   },
+   "rows": [
+    {
+     "up_to_v": 15,
+     "B1": 0.05,
+     "B2": 0.1,
+     "B3": 0.1,
+     "B4": 0.075,
+     "B5": 0.075,
+     "A6": 0.13,
+     "A7": 0.13,
+     "A8": 0.13
+    },
+    {
+     "up_to_v": 30,
+     "B1": 0.05,
+     "B2": 0.1,
+     "B3": 0.1,
+     "B4": 0.075,
+     "B5": 0.075,
+     "A6": 0.13,
+     "A7": 0.25,
+     "A8": 0.25
+    },
+    {
+     "up_to_v": 50,
+     "B1": 0.1,
+     "B2": 0.64,
+     "B3": 0.64,
+     "B4": 0.3,
+     "B5": 0.13,
+     "A6": 0.13,
+     "A7": 0.4,
+     "A8": 0.8
+    },
+    {
+     "up_to_v": 100,
+     "B1": 0.1,
+     "B2": 0.64,
+     "B3": 1.5,
+     "B4": 0.3,
+     "B5": 0.13,
+     "A6": 0.13,
+     "A7": 0.5,
+     "A8": 1.0
+    },
+    {
+     "up_to_v": 150,
+     "B1": 0.2,
+     "B2": 0.64,
+     "B3": 3.2,
+     "B4": 0.8,
+     "B5": 0.4,
+     "A6": 0.4,
+     "A7": 0.8,
+     "A8": 1.6
+    },
+    {
+     "up_to_v": 170,
+     "B1": 0.2,
+     "B2": 1.25,
+     "B3": 3.2,
+     "B4": 0.8,
+     "B5": 0.4,
+     "A6": 0.4,
+     "A7": 0.8,
+     "A8": 1.6
+    },
+    {
+     "up_to_v": 250,
+     "B1": 0.2,
+     "B2": 1.25,
+     "B3": 6.4,
+     "B4": 0.8,
+     "B5": 0.4,
+     "A6": 0.4,
+     "A7": 0.8,
+     "A8": 1.6
+    },
+    {
+     "up_to_v": 300,
+     "B1": 0.2,
+     "B2": 1.25,
+     "B3": 12.5,
+     "B4": 0.8,
+     "B5": 0.4,
+     "A6": 0.4,
+     "A7": 0.8,
+     "A8": 1.6
+    },
+    {
+     "up_to_v": 500,
+     "B1": 0.25,
+     "B2": 2.5,
+     "B3": 12.5,
+     "B4": 1.6,
+     "B5": 0.8,
+     "A6": 0.8,
+     "A7": 1.5,
+     "A8": 3.0
+    }
+   ],
+   "per_volt_above_500": {
+    "B1": 0.0025,
+    "B2": 0.005,
+    "B3": 0.025,
+    "B4": 0.00305,
+    "B5": 0.00305,
+    "A6": 0.00305,
+    "A7": 0.00305,
+    "A8": 0.0061
+   },
+   "source": {
+    "document": "IPC-2221C, table 6-1",
+    "edition": "December 2023",
+    "access": "secondary",
+    "locator": "as entered in KiCad's calculator, panel_electrical_spacing_ipc2221.cpp",
+    "url": "https://gitlab.com/kicad/code/kicad/-/blob/master/pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221.cpp"
+   }
+  },
+  "iec60664.creepage": {
+   "quantity": "Smallest creepage distance by working voltage (RMS)",
+   "unit": "mm",
+   "columns": {
+    "pcb_pd1": "printed wiring, pollution degree 1",
+    "pcb_pd2": "printed wiring, pollution degree 2",
+    "pd2_iiia": "other equipment, pollution degree 2, material group III",
+    "pd3_iiia": "other equipment, pollution degree 3, material group III"
+   },
+   "rows": [
+    {
+     "up_to_v": 10,
+     "pcb_pd1": 0.025,
+     "pcb_pd2": 0.04,
+     "pd2_iiia": 0.4,
+     "pd3_iiia": 1.0
+    },
+    {
+     "up_to_v": 25,
+     "pcb_pd1": 0.025,
+     "pcb_pd2": 0.04,
+     "pd2_iiia": 0.5,
+     "pd3_iiia": 1.25
+    },
+    {
+     "up_to_v": 32,
+     "pcb_pd1": 0.025,
+     "pcb_pd2": 0.04,
+     "pd2_iiia": 0.53,
+     "pd3_iiia": 1.3
+    },
+    {
+     "up_to_v": 40,
+     "pcb_pd1": 0.025,
+     "pcb_pd2": 0.04,
+     "pd2_iiia": 1.1,
+     "pd3_iiia": 1.8
+    },
+    {
+     "up_to_v": 50,
+     "pcb_pd1": 0.025,
+     "pcb_pd2": 0.04,
+     "pd2_iiia": 1.2,
+     "pd3_iiia": 1.9
+    },
+    {
+     "up_to_v": 63,
+     "pcb_pd1": 0.04,
+     "pcb_pd2": 0.063,
+     "pd2_iiia": 1.25,
+     "pd3_iiia": 2.0
+    },
+    {
+     "up_to_v": 80,
+     "pcb_pd1": 0.063,
+     "pcb_pd2": 0.1,
+     "pd2_iiia": 1.3,
+     "pd3_iiia": 2.1
+    },
+    {
+     "up_to_v": 100,
+     "pcb_pd1": 0.1,
+     "pcb_pd2": 0.16,
+     "pd2_iiia": 1.4,
+     "pd3_iiia": 2.2
+    },
+    {
+     "up_to_v": 125,
+     "pcb_pd1": 0.16,
+     "pcb_pd2": 0.25,
+     "pd2_iiia": 1.5,
+     "pd3_iiia": 2.4
+    },
+    {
+     "up_to_v": 160,
+     "pcb_pd1": 0.25,
+     "pcb_pd2": 0.4,
+     "pd2_iiia": 1.6,
+     "pd3_iiia": 2.5
+    },
+    {
+     "up_to_v": 200,
+     "pcb_pd1": 0.4,
+     "pcb_pd2": 0.63,
+     "pd2_iiia": 2.0,
+     "pd3_iiia": 3.2
+    },
+    {
+     "up_to_v": 250,
+     "pcb_pd1": 0.56,
+     "pcb_pd2": 1.0,
+     "pd2_iiia": 2.5,
+     "pd3_iiia": 4.0
+    },
+    {
+     "up_to_v": 320,
+     "pcb_pd1": 0.75,
+     "pcb_pd2": 1.6,
+     "pd2_iiia": 3.2,
+     "pd3_iiia": 5.0
+    },
+    {
+     "up_to_v": 400,
+     "pcb_pd1": 1.0,
+     "pcb_pd2": 2.0,
+     "pd2_iiia": 4.0,
+     "pd3_iiia": 6.3
+    },
+    {
+     "up_to_v": 500,
+     "pcb_pd1": 1.3,
+     "pcb_pd2": 2.5,
+     "pd2_iiia": 5.0,
+     "pd3_iiia": 8.0
+    },
+    {
+     "up_to_v": 630,
+     "pcb_pd1": 1.8,
+     "pcb_pd2": 3.2,
+     "pd2_iiia": 6.3,
+     "pd3_iiia": 10.0
+    },
+    {
+     "up_to_v": 800,
+     "pcb_pd1": 2.4,
+     "pcb_pd2": 4.0,
+     "pd2_iiia": 8.0,
+     "pd3_iiia": 12.5
+    },
+    {
+     "up_to_v": 1000,
+     "pcb_pd1": 3.2,
+     "pcb_pd2": 5.0,
+     "pd2_iiia": 10.0,
+     "pd3_iiia": 16.0
+    }
+   ],
+   "source": {
+    "document": "IEC 60664-1 creepage table",
+    "edition": "current edition 3.0 (2020); table read from a manufacturer's guide",
+    "access": "secondary",
+    "locator": "Weidmueller, Measurement of clearance and creepage distances, table 4. Its 63 V row prints 0,63 for 0,063; corrected here from the neighbouring rows.",
+    "url": "https://assets.dam.weidmueller.com/assets/api/45f976ce-9320-4be8-aa8c-6bd3d3b76f75/Original/Measurement_of_clearance_and_creepage_distances_according_to_VDE_IEC_and_UL.pdf"
+   }
+  },
+  "ecss.chip_track_ratio": {
+   "quantity": "Track width at a chip component's pad, share of the pad width",
+   "should": 0.3333,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "14.3.4f (ECSS-Q-ST-70-12_1200336), p. 150",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.fanout_symmetric": {
+   "quantity": "Fan-out of surface-mount pads is symmetric",
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "14.3.4c (ECSS-Q-ST-70-12_1200513), p. 150",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.thermal_relief": {
+   "quantity": "Thermal relief between component holes and planes",
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "14.3.3j (ECSS-Q-ST-70-12_1200331), p. 148",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.edge_components": {
+   "quantity": "Strip without components along the edges for the conveyor",
+   "unit": "mm",
+   "should": 5.0,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "14.3.2c (ECSS-Q-ST-70-12_1200508), p. 146",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.screw_track": {
+   "quantity": "Track to screw",
+   "unit": "mm",
+   "shall": 0.5,
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "table 14-1, dimension A5 (ECSS-Q-ST-70-12_1200321), p. 145",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ecss.copper_balance": {
+   "quantity": "Partial copper planes are balanced",
+   "source": {
+    "document": "ECSS-Q-ST-70-12C Rev.1",
+    "edition": "30 April 2025",
+    "locator": "7.6c (ECSS-Q-ST-70-12_1200410), p. 57",
+    "url": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ti.return_via": {
+   "quantity": "Ground stitching via to signal transition via, centre to centre",
+   "unit": "mm",
+   "max": 5.08,
+   "source": {
+    "document": "TI SPRAAR7J, High-Speed Interface Layout Guidelines",
+    "edition": "Rev. J",
+    "locator": "section 2.4, figure 2-11: within 200 mils, closer is better",
+    "url": "https://www.ti.com/lit/an/spraar7j/spraar7j.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ti.high_speed_keepout": {
+   "quantity": "High-speed pair to any other signal, and to a clock or periodic signal",
+   "unit": "mm",
+   "other": 0.762,
+   "periodic": 1.27,
+   "source": {
+    "document": "TI SPRAAR7J, High-Speed Interface Layout Guidelines",
+    "edition": "Rev. J",
+    "locator": "section 3.1: 30 mils, 50 mils next to a clock",
+    "url": "https://www.ti.com/lit/an/spraar7j/spraar7j.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ti.plane_reference": {
+   "quantity": "High-speed signals run over a solid ground plane, not across a split or void",
+   "source": {
+    "document": "TI SPRAAR7J, High-Speed Interface Layout Guidelines",
+    "edition": "Rev. J",
+    "locator": "section 2.4",
+    "url": "https://www.ti.com/lit/an/spraar7j/spraar7j.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "pair.skew": {
+   "quantity": "Length difference inside a differential pair",
+   "unit": "mm",
+   "interfaces": {
+    "usb2": {
+     "max": 3.81,
+     "preferred": 1.27,
+     "basis": "150 mil: Intel, High Speed USB Platform Design Guidelines; 50 mil: TI SPRAAR7"
+    },
+    "usb3": {
+     "max": 0.127,
+     "basis": "5 mil: TI SPRAAR7"
+    },
+    "pcie": {
+     "max": 0.127,
+     "basis": "5 mil: TI SPRAAR7"
+    },
+    "sata": {
+     "max": 0.127,
+     "basis": "5 mil: TI SPRAAR7"
+    },
+    "hdmi": {
+     "max": 0.127,
+     "basis": "5 mil: TI SPRAAR7"
+    },
+    "serdes": {
+     "max": 0.127,
+     "basis": "5 mil: TI SPRAAR7 (SGMII)"
+    },
+    "displayport": {
+     "max": 0.127,
+     "basis": "5 mil: taken as for HDMI and USB3; confirm in the device guide"
+    },
+    "mipi": {
+     "max": 0.254,
+     "basis": "engineering value; confirm in the device guide"
+    },
+    "ddr": {
+     "max": 0.127,
+     "basis": "engineering value; confirm in the controller guide"
+    },
+    "ethernet": {
+     "max": 1.27,
+     "basis": "engineering value for the MDI side; confirm in the PHY guide"
+    },
+    "lvds": {
+     "max": 1.27,
+     "basis": "engineering value; confirm for the data rate"
+    }
+   },
+   "source": {
+    "document": "TI SPRAAR7 (device tables, Rev. H) and Intel High Speed USB Platform Design Guidelines",
+    "edition": "read 2026-12-28",
+    "locator": "per interface, see 'basis'",
+    "url": "https://www.ti.com/lit/an/spraar7j/spraar7j.pdf",
+    "access": "secondary"
+   }
+  },
+  "decoupling.distance": {
+   "quantity": "Supply pin to its nearest small capacitor",
+   "unit": "mm",
+   "preferred": 3.0,
+   "max": 6.0,
+   "source": {
+    "document": "ST AN6279 (under 3 mm for its devices); Microchip layout guidance (0.25 inch, about 6 mm, of trace when vias are used)",
+    "edition": "read 2026-12-28",
+    "locator": "general advice of both: as close to the pin as possible",
+    "access": "secondary",
+    "url": "https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf"
+   }
+  },
+  "ti.thermal_vias": {
+   "quantity": "Thermal vias under an exposed pad",
+   "unit": "mm",
+   "pitch": 1.0,
+   "drill": 0.3,
+   "source": {
+    "document": "TI SLUA271C, QFN and SON PCB Attachment",
+    "edition": "Rev. C",
+    "locator": "section 3: pitch about 1.0 mm, 0.3 mm drill as a starting point",
+    "url": "https://www.ti.com/lit/an/slua271c/slua271c.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "ti.esd_placement": {
+   "quantity": "Protection sits at the connector, before the protected part",
+   "source": {
+    "document": "TI SLVA680A, ESD Protection Layout Guide",
+    "edition": "Rev. A",
+    "locator": "section 2: TVS close to the source, no unprotected routing or vias in between",
+    "url": "https://www.ti.com/lit/an/slva680a/slva680a.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "st.crystal": {
+   "quantity": "Crystal close to the oscillator pins, no foreign signals near it",
+   "unit": "mm",
+   "max": 10.0,
+   "source": {
+    "document": "ST AN2867, oscillator design guide",
+    "edition": "read 2026-12-28",
+    "locator": "PCB design guidelines: as close as possible, other signals away. The 10 mm figure is an engineering value of this project",
+    "url": "https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afal8-and-stm32-microcontrollers-stmicroelectronics.pdf",
+    "access": "secondary"
+   }
+  },
+  "espressif.antenna": {
+   "quantity": "Free space around a module's printed antenna",
+   "unit": "mm",
+   "min": 15.0,
+   "source": {
+    "document": "Espressif, ESP32 Hardware Design Guidelines, PCB layout",
+    "edition": "read 2026-12-28",
+    "locator": "at least 15 mm in all directions; antenna at or beyond the board edge",
+    "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html",
+    "access": "primary, free to read"
+   }
+  },
+  "fiducials": {
+   "quantity": "Global fiducials per populated side",
+   "min": 2,
+   "preferred": 3,
+   "diameter_mm": 1.0,
+   "source": {
+    "document": "Fiducial guidance after IPC-7351 and SMEMA",
+    "edition": "read 2026-12-28",
+    "locator": "two required, three preferred, 1.0 mm dot; JLCPCB asks for 1 mm dots on panel rails",
+    "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "access": "secondary"
+   }
+  },
+  "line.impedance": {
+   "quantity": "Differential impedance of a pair, and impedance of an antenna line",
+   "unit": "ohm",
+   "interfaces": {
+    "usb2": {
+     "target": 90,
+     "low": 76.5,
+     "high": 103.5,
+     "basis": "90 ohm +-15 %: TI SLLA414A 2.1; 81 to 99: TI SPRAAR7J table A-1"
+    },
+    "usb3": {
+     "target": 90,
+     "low": 76.5,
+     "high": 103.5,
+     "basis": "90 ohm +-15 %: TI SLLA414A 2.2; 83.7 to 96.3: TI SPRAAR7J table A-2"
+    },
+    "hdmi": {
+     "target": 100,
+     "low": 85,
+     "high": 115,
+     "basis": "100 ohm +-15 %: TI SLLA414A 2.3; 90 to 110: TI SPRAAR7J table A-2"
+    },
+    "displayport": {
+     "target": 100,
+     "low": 90,
+     "high": 110,
+     "basis": "100 ohm +-10 %: TI SLLA414A 2.4; TI SPRACP4A p. 20"
+    },
+    "pcie": {
+     "target": 90,
+     "low": 72.5,
+     "high": 110,
+     "basis": "85 ohm, 72.5 to 97.5: TI SPRACP4A p. 23; 100 ohm, 90 to 110: TI SPRAAR7J table A-2. Both kinds are in use, so the range covers both"
+    },
+    "sata": {
+     "target": 100,
+     "low": 85,
+     "high": 115,
+     "basis": "85 to 115: TI SPRAAR7J table A-2"
+    },
+    "mipi": {
+     "target": 100,
+     "low": 85,
+     "high": 115,
+     "basis": "85 to 115: TI SPRACP4A p. 25"
+    },
+    "serdes": {
+     "target": 100,
+     "low": 85,
+     "high": 115,
+     "basis": "SGMII, 85 to 115: TI SPRACP4A p. 28"
+    },
+    "ethernet": {
+     "target": 100,
+     "low": 90,
+     "high": 110,
+     "basis": "100 ohm +-10 %: TI SNLA387 p. 2"
+    },
+    "lvds": {
+     "target": 100,
+     "low": 90,
+     "high": 110,
+     "basis": "near 100 ohm: TI SLLA014A p. 4; the +-10 % are an engineering value"
+    }
+   },
+   "radio": {
+    "target": 50,
+    "low": 45,
+    "high": 55,
+    "basis": "50 ohm: Espressif, ESP32 Hardware Design Guidelines, RF layout; the +-10 % are an engineering value"
+   },
+   "allowance": 0.05,
+   "note": "Computed from the stackup in the file by a two-dimensional field solution without solder mask. The allowance covers the mask, etching and the permittivity.",
+   "source": {
+    "document": "TI SPRAAR7J, SPRACP4A, SLLA414A and SNLA387",
+    "edition": "read 2026-12-29",
+    "locator": "per interface, see 'basis'",
+    "url": "https://www.ti.com/lit/an/spraar7j/spraar7j.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "usbc.rd": {
+   "quantity": "Resistor from each CC pin of a USB-C sink to ground",
+   "unit": "kohm",
+   "nominal": 5.1,
+   "min": 4.08,
+   "max": 6.12,
+   "note": "+-20 %; +-10 % is needed to read how much current the source offers",
+   "source": {
+    "document": "ST AN5225, USB Type-C Power Delivery using STM32",
+    "edition": "Rev. 7",
+    "locator": "table 6, p. 10, after the USB Type-C specification",
+    "url": "https://www.st.com/resource/en/application_note/an5225-usb-typec-power-delivery-using-stm32-mcus-and-mpus-stmicroelectronics.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "i2c.pullup": {
+   "quantity": "Smallest pull-up of an I2C line: (supply - low level) / sink current",
+   "unit": "",
+   "low_level_v": 0.4,
+   "sink_a": 0.003,
+   "note": "For standard and fast mode devices, which sink 3 mA",
+   "source": {
+    "document": "TI SLVA689A, I2C Bus Pullup Resistor Calculation",
+    "edition": "Rev. A",
+    "locator": "section 2, equation 1 and table 2-1",
+    "url": "https://www.ti.com/lit/an/slva689a/slva689a.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "crystal.load": {
+   "quantity": "Load capacitors of a crystal",
+   "unit": "",
+   "source": {
+    "document": "ST AN2867, oscillator design guide",
+    "edition": "Rev. 25",
+    "locator": "section 3.3, load capacitance",
+    "url": "https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afal8-and-stm32-microcontrollers-stmicroelectronics.pdf",
+    "access": "primary, free to read"
+   }
+  },
+  "bus.termination": {
+   "quantity": "Resistor between the lines at each end of a CAN or RS-485 bus",
+   "unit": "ohm",
+   "ohm": 120,
+   "source": {
+    "document": "TI SLLA270 (CAN) and SLLA272D (RS-485)",
+    "edition": "January 2008; Rev. D",
+    "locator": "section 4.5; section 6",
+    "url": "https://www.ti.com/lit/an/slla270/slla270.pdf",
+    "access": "primary, free to read"
+   }
+  }
+ }
+}

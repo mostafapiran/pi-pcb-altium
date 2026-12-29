@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>__TITLE__</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="name"><h1 id="board-name"></h1><p id="board-facts"></p></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="tools">
+    <button type="button" id="again" hidden></button>
+    <button type="button" id="mark" hidden></button>
+    <button type="button" id="language"></button>
+  </div>
+</header>
+<main>
+  <section class="panel" aria-live="polite">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="notice" role="status" hidden></div>
+    <div id="content"></div>
+  </section>
+  <section class="stage">
+    <canvas id="board" tabindex="0"></canvas>
+    <div class="layers" id="layers"></div>
+    <div class="hint" id="hint"></div>
+  </section>
+</main>
+<script>"use strict";const DATA = "__DATA__";
+/*SCRIPT*/</script>
+</body>
+</html>

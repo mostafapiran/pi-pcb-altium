@@ -1,0 +1,6 @@
+# Made by the tools and the tests
+/build/
+/dist/
+/PiPCB/python/
+__pycache__/
+*.pyc

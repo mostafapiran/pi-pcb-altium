@@ -1,0 +1,8 @@
+[Design]
+Version=1.0
+[Document1]
+DocumentPath=supply.PcbDoc
+AnnotationEnabled=1
+[Document2]
+DocumentPath=supply.SchDoc
+AnnotationEnabled=1

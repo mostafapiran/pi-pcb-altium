@@ -1,0 +1,412 @@
+{
+ "schema": "pi-pcb/fabs/1",
+ "about": "Published limits of board manufacturers, copied as numbers from their own pages. They change: open the page before ordering. null means the page gives no figure; the check then says so instead of inventing one. Lengths in mm.",
+ "fabs": {
+  "jlcpcb-2layer": {
+   "name": "JLCPCB, 1-2 layers",
+   "kind": "manufacturer",
+   "layers": [
+    1,
+    2
+   ],
+   "source": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "read_on": "2026-12-28",
+   "copper": [
+    {
+     "up_to_um": 36,
+     "track": 0.1,
+     "space": 0.1
+    },
+    {
+     "up_to_um": 71,
+     "track": 0.16,
+     "space": 0.16
+    },
+    {
+     "up_to_um": 90,
+     "track": 0.2,
+     "space": 0.2
+    },
+    {
+     "up_to_um": 125,
+     "track": 0.25,
+     "space": 0.25
+    },
+    {
+     "up_to_um": 160,
+     "track": 0.3,
+     "space": 0.3
+    }
+   ],
+   "via_drill": 0.15,
+   "via_diameter": 0.25,
+   "via_ring": 0.05,
+   "via_ring_preferred": 0.075,
+   "pad_ring": 0.18,
+   "pad_ring_preferred": 0.25,
+   "npth_drill": 0.5,
+   "slot_plated": 0.5,
+   "slot_unplated": 1.0,
+   "hole_to_hole_via": 0.2,
+   "hole_to_hole_pad": 0.45,
+   "copper_to_edge": 0.2,
+   "copper_to_vcut": 0.4,
+   "aspect_ratio": null,
+   "mask_web": 0.1,
+   "silk_line": 0.15,
+   "silk_height": 1.0,
+   "economic_via": {
+    "drill": 0.2,
+    "diameter": 0.45,
+    "note": "Drills of 0.1-0.15 mm, and 0.2-0.25 mm drills in vias under 0.45 mm, cost more."
+   },
+   "access": "stored copy of the page"
+  },
+  "jlcpcb-multilayer": {
+   "name": "JLCPCB, 4 layers and more",
+   "kind": "manufacturer",
+   "layers": [
+    4,
+    32
+   ],
+   "source": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "read_on": "2026-12-28",
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.09,
+     "space": 0.09
+    },
+    {
+     "up_to_um": 71,
+     "track": 0.15,
+     "space": 0.15
+    }
+   ],
+   "via_drill": 0.15,
+   "via_diameter": 0.25,
+   "via_ring": 0.05,
+   "via_ring_preferred": 0.075,
+   "pad_ring": 0.15,
+   "pad_ring_preferred": 0.2,
+   "npth_drill": 0.5,
+   "slot_plated": 0.35,
+   "slot_unplated": 1.0,
+   "hole_to_hole_via": 0.2,
+   "hole_to_hole_pad": 0.45,
+   "copper_to_edge": 0.2,
+   "copper_to_vcut": 0.4,
+   "aspect_ratio": null,
+   "mask_web": 0.1,
+   "silk_line": 0.15,
+   "silk_height": 1.0,
+   "economic_via": {
+    "drill": 0.2,
+    "diameter": 0.45,
+    "note": "Drills of 0.1-0.15 mm, and 0.2-0.25 mm drills in vias under 0.45 mm, cost more."
+   },
+   "access": "stored copy of the page"
+  },
+  "pcbway-standard": {
+   "name": "PCBWay, standard PCB",
+   "kind": "manufacturer",
+   "layers": [
+    1,
+    14
+   ],
+   "source": "https://www.pcbway.com/capabilities.html",
+   "read_on": "2026-12-28",
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.1,
+     "space": 0.1
+    },
+    {
+     "up_to_um": 71,
+     "track": 0.178,
+     "space": 0.203
+    },
+    {
+     "up_to_um": 110,
+     "track": 0.254,
+     "space": 0.305
+    }
+   ],
+   "via_drill": 0.15,
+   "via_diameter": 0.45,
+   "via_ring": 0.15,
+   "via_ring_preferred": 0.15,
+   "pad_ring": 0.15,
+   "pad_ring_preferred": 0.25,
+   "npth_drill": null,
+   "slot_plated": 0.5,
+   "slot_unplated": 0.8,
+   "hole_to_hole_via": 0.28,
+   "hole_to_hole_pad": 0.41,
+   "copper_to_edge": 0.25,
+   "copper_to_vcut": null,
+   "aspect_ratio": 8.0,
+   "mask_web": 0.1,
+   "silk_line": 0.15,
+   "silk_height": 0.8,
+   "economic_via": {
+    "drill": 0.2,
+    "diameter": 0.45,
+    "note": "Holes smaller than 0.2 mm are charged extra."
+   },
+   "access": "stored copy of the page"
+  },
+  "oshpark-2layer": {
+   "name": "OSH Park, 2 layers",
+   "kind": "manufacturer",
+   "layers": [
+    1,
+    2
+   ],
+   "source": "https://docs.oshpark.com/services/two-layer/",
+   "read_on": "2026-12-28",
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.1524,
+     "space": 0.1524
+    }
+   ],
+   "via_drill": 0.254,
+   "via_diameter": 0.508,
+   "via_ring": 0.127,
+   "via_ring_preferred": 0.127,
+   "pad_ring": 0.127,
+   "pad_ring_preferred": 0.127,
+   "npth_drill": 0.254,
+   "slot_plated": 0.508,
+   "slot_unplated": 1.01,
+   "hole_to_hole_via": 0.127,
+   "hole_to_hole_pad": 0.127,
+   "copper_to_edge": 0.381,
+   "copper_to_vcut": null,
+   "aspect_ratio": null,
+   "mask_web": 0.1016,
+   "silk_line": 0.127,
+   "silk_height": null,
+   "economic_via": null,
+   "access": "page read directly"
+  },
+  "oshpark-4layer": {
+   "name": "OSH Park, 4 layers",
+   "kind": "manufacturer",
+   "layers": [
+    4,
+    4
+   ],
+   "source": "https://docs.oshpark.com/services/four-layer/",
+   "read_on": "2026-12-28",
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.127,
+     "space": 0.127
+    }
+   ],
+   "via_drill": 0.254,
+   "via_diameter": 0.4572,
+   "via_ring": 0.1016,
+   "via_ring_preferred": 0.1016,
+   "pad_ring": 0.1016,
+   "pad_ring_preferred": 0.1016,
+   "npth_drill": 0.254,
+   "slot_plated": 0.508,
+   "slot_unplated": 1.01,
+   "hole_to_hole_via": 0.127,
+   "hole_to_hole_pad": 0.127,
+   "copper_to_edge": 0.381,
+   "copper_to_vcut": null,
+   "aspect_ratio": null,
+   "mask_web": 0.1016,
+   "silk_line": 0.127,
+   "silk_height": null,
+   "economic_via": null,
+   "access": "page read directly"
+  },
+  "eurocircuits-standard": {
+   "name": "Eurocircuits, STANDARD pool",
+   "kind": "manufacturer",
+   "layers": [
+    1,
+    8
+   ],
+   "source": "https://www.eurocircuits.com/services/standard-pool/",
+   "read_on": "2026-12-28",
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.1,
+     "space": 0.1
+    }
+   ],
+   "via_drill": 0.1,
+   "via_diameter": 0.4,
+   "via_ring": 0.15,
+   "via_ring_preferred": 0.15,
+   "pad_ring": 0.15,
+   "pad_ring_preferred": 0.15,
+   "npth_drill": 0.2,
+   "slot_plated": 0.5,
+   "slot_unplated": 0.5,
+   "hole_to_hole_via": null,
+   "hole_to_hole_pad": null,
+   "copper_to_edge": 0.25,
+   "copper_to_edge_inner": 0.4,
+   "copper_to_vcut": 0.45,
+   "aspect_ratio": null,
+   "mask_web": null,
+   "silk_line": null,
+   "silk_height": null,
+   "economic_via": null,
+   "access": "stored copy of the page"
+  },
+  "ecss-q-st-70-12c": {
+   "name": "ECSS-Q-ST-70-12C Rev.1, rigid board, normal pitch",
+   "kind": "standard",
+   "layers": [
+    1,
+    26
+   ],
+   "source": "https://ecss.nl/wp-content/uploads/2025/05/ECSS-Q-ST-70-12C-Rev.1%2830April2025%29.pdf",
+   "read_on": "2026-12-28",
+   "note": "High-reliability space standard, as-designed values without conformal coating. Not required for commercial boards; useful as a strict reference that can be read free of charge.",
+   "copper": [
+    {
+     "up_to_um": 71,
+     "track": 0.2,
+     "space": 0.25
+    },
+    {
+     "up_to_um": 95,
+     "track": 0.3,
+     "space": 0.35
+    }
+   ],
+   "via_drill": null,
+   "via_diameter": null,
+   "via_ring": 0.3,
+   "via_ring_preferred": 0.3,
+   "pad_ring": 0.3,
+   "pad_ring_preferred": 0.4,
+   "npth_drill": null,
+   "slot_plated": null,
+   "slot_unplated": null,
+   "hole_to_hole_via": 0.35,
+   "hole_to_hole_pad": 0.35,
+   "copper_to_edge": 0.7,
+   "copper_to_vcut": null,
+   "aspect_ratio": 7.0,
+   "mask_web": null,
+   "silk_line": null,
+   "silk_height": null,
+   "economic_via": null,
+   "clauses": {
+    "copper": "7.4.3, tables 7-3 and 7-4; table 13-7 (as designed, 0-10 V, uncoated)",
+    "via_ring": "7.5.3f: external pad = hole + 0.6 mm",
+    "pad_ring_preferred": "7.5.3d: external pad on the solder side = hole + 0.8 mm",
+    "hole_to_hole_via": "table 13-3: hole wall to hole wall 350 um as manufactured",
+    "copper_to_edge": "table 14-1, dimension A1",
+    "aspect_ratio": "7.3.5a (ECSS-Q-ST-70-12_1200041)"
+   },
+   "access": "document read directly"
+  },
+  "generic-2layer": {
+   "name": "Any of the listed manufacturers, 1-2 layers",
+   "kind": "envelope",
+   "layers": [
+    1,
+    2
+   ],
+   "members": [
+    "jlcpcb-2layer",
+    "pcbway-standard",
+    "oshpark-2layer",
+    "eurocircuits-standard"
+   ],
+   "source": "Strictest published figure of: jlcpcb-2layer, pcbway-standard, oshpark-2layer, eurocircuits-standard",
+   "read_on": "2026-12-28",
+   "note": "Used when the profile names no manufacturer. Passing it means every listed manufacturer can make the board; failing it does not mean yours cannot.",
+   "via_drill": 0.254,
+   "via_diameter": 0.508,
+   "via_ring": 0.15,
+   "via_ring_preferred": 0.15,
+   "pad_ring": 0.18,
+   "pad_ring_preferred": 0.25,
+   "npth_drill": 0.5,
+   "slot_plated": 0.508,
+   "slot_unplated": 1.01,
+   "hole_to_hole_via": 0.28,
+   "hole_to_hole_pad": 0.45,
+   "copper_to_edge": 0.381,
+   "copper_to_vcut": 0.45,
+   "mask_web": 0.1016,
+   "silk_line": 0.15,
+   "silk_height": 1.0,
+   "aspect_ratio": 8.0,
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.1524,
+     "space": 0.1524
+    }
+   ],
+   "economic_via": {
+    "drill": 0.2,
+    "diameter": 0.45,
+    "note": "Smaller vias are charged extra by JLCPCB and PCBWay."
+   }
+  },
+  "generic-multilayer": {
+   "name": "Any of the listed manufacturers, 4 layers and more",
+   "kind": "envelope",
+   "layers": [
+    4,
+    32
+   ],
+   "members": [
+    "jlcpcb-multilayer",
+    "pcbway-standard",
+    "oshpark-4layer",
+    "eurocircuits-standard"
+   ],
+   "source": "Strictest published figure of: jlcpcb-multilayer, pcbway-standard, oshpark-4layer, eurocircuits-standard",
+   "read_on": "2026-12-28",
+   "note": "Used when the profile names no manufacturer. Passing it means every listed manufacturer can make the board; failing it does not mean yours cannot.",
+   "via_drill": 0.254,
+   "via_diameter": 0.4572,
+   "via_ring": 0.15,
+   "via_ring_preferred": 0.15,
+   "pad_ring": 0.15,
+   "pad_ring_preferred": 0.25,
+   "npth_drill": 0.5,
+   "slot_plated": 0.508,
+   "slot_unplated": 1.01,
+   "hole_to_hole_via": 0.28,
+   "hole_to_hole_pad": 0.45,
+   "copper_to_edge": 0.381,
+   "copper_to_vcut": 0.45,
+   "mask_web": 0.1016,
+   "silk_line": 0.15,
+   "silk_height": 1.0,
+   "aspect_ratio": 8.0,
+   "copper": [
+    {
+     "up_to_um": 45,
+     "track": 0.127,
+     "space": 0.127
+    }
+   ],
+   "economic_via": {
+    "drill": 0.2,
+    "diameter": 0.45,
+    "note": "Smaller vias are charged extra by JLCPCB and PCBWay."
+   }
+  }
+ }
+}

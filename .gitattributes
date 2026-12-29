@@ -1,0 +1,10 @@
+# Text files are stored with LF line endings; what Altium and cmd.exe read gets Windows line endings.
+* text=auto eol=lf
+*.pas text eol=crlf
+*.PrjScr text eol=crlf
+*.cmd text eol=crlf
+*.PcbDoc binary
+*.SchDoc binary
+*.PrjPcb text eol=crlf
+*.png binary
+*.zip binary

@@ -1,0 +1,1890 @@
+{
+ "schema": "pi-pcb/checks/1",
+ "about": "The checks of the review. Texts are written for this project; 'rules' are the identifiers of related rules in the PCB-Design-Rules collection (edition 24) and carry no text from it. 'altium' holds the wording for a board drawn in Altium Designer where it differs.",
+ "severities": [
+  "safety",
+  "error",
+  "warning",
+  "info"
+ ],
+ "categories": {
+  "configuration": {
+   "en": "Project settings",
+   "fa": "تنظیمات پروژه"
+  },
+  "circuit": {
+   "en": "Circuit",
+   "fa": "مدار"
+  },
+  "fabrication": {
+   "en": "Fabrication",
+   "fa": "ساخت برد"
+  },
+  "power": {
+   "en": "Power",
+   "fa": "تغذیه و توان"
+  },
+  "signal": {
+   "en": "Signals",
+   "fa": "سیگنال‌ها"
+  },
+  "emc": {
+   "en": "Interference and protection",
+   "fa": "تداخل و محافظت"
+  },
+  "assembly": {
+   "en": "Assembly and test",
+   "fa": "مونتاژ و تست"
+  },
+  "routing": {
+   "en": "Routing quality",
+   "fa": "کیفیت مسیرکشی"
+  }
+ },
+ "checks": [
+  {
+   "id": "CFG-01",
+   "category": "configuration",
+   "severity": "warning",
+   "title": {
+    "en": "Board setup is looser than the manufacturer's limits",
+    "fa": "تنظیمات برد از توان سازنده آزادتر است"
+   },
+   "why": {
+    "en": "KiCad's own design rules check compares with these settings. When they are looser than the process, a clean check does not mean the board can be made.",
+    "fa": "بررسی DRC خود KiCad با همین تنظیمات مقایسه می‌کند. اگر از توان ساخت آزادتر باشند، نتیجهٔ بدون خطا به معنی قابل ساخت بودن برد نیست."
+   },
+   "fix": {
+    "en": "Raise the listed constraints in Board Setup, or export the manufacturer's rules with `pi-pcb rules` and place them beside the board.",
+    "fa": "حدود فهرست‌شده را در Board Setup اصلاح کنید یا با فرمان `pi-pcb rules` فایل قواعد سازنده را بسازید و کنار برد بگذارید."
+   },
+   "messages": {
+    "loose": {
+     "en": "Board Setup allows what {fab} does not make: {table}.",
+     "fa": "تنظیمات برد چیزی را مجاز می‌داند که {fab} نمی‌سازد: {table}."
+    }
+   },
+   "rules": [
+    "B06",
+    "B08",
+    "R03",
+    "R08"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "title": {
+     "en": "Design rules are looser than the manufacturer's limits",
+     "fa": "قواعد طراحی از حدود سازنده آزادتر است"
+    },
+    "why": {
+     "en": "Altium's own design rule check compares with these rules. When they are looser than the process, a clean check does not mean the board can be made.",
+     "fa": "بررسی DRC خود آلتیوم با همین قواعد مقایسه می‌کند. اگر از توان ساخت آزادتر باشند، نتیجهٔ بدون خطا به معنی قابل ساخت بودن برد نیست."
+    },
+    "fix": {
+     "en": "Raise the listed limits in Design > Rules, or import the rules that `pi-pcb rules` writes: right-click in the rule tree, Import Rules.",
+     "fa": "حدود فهرست‌شده را در Design > Rules اصلاح کنید یا فایل قواعدی را که `pi-pcb rules` می‌سازد وارد کنید: کلیک راست در درخت قواعد، Import Rules."
+    },
+    "messages": {
+     "loose": {
+      "en": "The design rules allow what {fab} does not make: {table}.",
+      "fa": "قواعد طراحی چیزی را مجاز می‌داند که {fab} نمی‌سازد: {table}."
+     }
+    }
+   }
+  },
+  {
+   "id": "CFG-02",
+   "category": "configuration",
+   "severity": "warning",
+   "title": {
+    "en": "Copper zones are not filled",
+    "fa": "زون‌های مسی پر نشده‌اند"
+   },
+   "why": {
+    "en": "Plane, return path and edge checks look at the filled copper. Without a fill they cannot be judged.",
+    "fa": "بررسی صفحهٔ زمین، مسیر برگشت و فاصله تا لبه روی مس پرشده انجام می‌شود و بدون آن قابل قضاوت نیست."
+   },
+   "fix": {
+    "en": "Press B in the PCB editor to fill all zones, save, and run the review again.",
+    "fa": "در ویرایشگر PCB کلید B را بزنید تا همهٔ زون‌ها پر شوند، ذخیره کنید و بررسی را تکرار کنید."
+   },
+   "messages": {
+    "unfilled": {
+     "en": "Zones without filled copper: {count} ({examples}).",
+     "fa": "{count} زون مس پرشده ندارد ({examples})."
+    }
+   },
+   "rules": [
+    "R02",
+    "P11",
+    "B16"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "title": {
+     "en": "Polygons are not poured",
+     "fa": "پلیگون‌ها پر نشده‌اند"
+    },
+    "fix": {
+     "en": "Use Tools > Polygon Pours > Repour All, save, and run the review again.",
+     "fa": "از Tools > Polygon Pours > Repour All استفاده کنید، ذخیره کنید و بررسی را تکرار کنید."
+    },
+    "messages": {
+     "unfilled": {
+      "en": "Polygons without poured copper: {count} ({examples}).",
+      "fa": "{count} پلیگون مس پرشده ندارد ({examples})."
+     }
+    }
+   }
+  },
+  {
+   "id": "CFG-03",
+   "category": "configuration",
+   "severity": "error",
+   "title": {
+    "en": "Board outline is missing or open",
+    "fa": "خط دور برد وجود ندارد یا بسته نیست"
+   },
+   "why": {
+    "en": "The manufacturer cuts the board along Edge.Cuts. An open outline is stopped at the order or cut wrongly.",
+    "fa": "سازنده برد را از روی لایهٔ Edge.Cuts می‌برد. خط باز باعث توقف سفارش یا برش اشتباه می‌شود."
+   },
+   "fix": {
+    "en": "Join the pieces end to end on Edge.Cuts; snapping to the grid or to the end points closes the gaps.",
+    "fa": "تکه‌های خط را روی Edge.Cuts سر به سر وصل کنید؛ چسباندن به شبکه یا نقاط انتهایی شکاف‌ها را می‌بندد."
+   },
+   "messages": {
+    "missing": {
+     "en": "There is no outline on Edge.Cuts.",
+     "fa": "روی لایهٔ Edge.Cuts خطی وجود ندارد."
+    },
+    "open": {
+     "en": "{count} outline pieces do not form a closed loop; one ends at ({x}, {y}).",
+     "fa": "{count} تکه از خط دور برد حلقهٔ بسته نمی‌سازد؛ یکی در نقطهٔ ({x}, {y}) رها شده است."
+    }
+   },
+   "rules": [
+    "B05",
+    "R07"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "fix": {
+     "en": "Define the board shape with Design > Board Shape, for example from a closed outline of selected lines.",
+     "fa": "شکل برد را با Design > Board Shape تعریف کنید، برای نمونه از یک خط دور بسته که انتخاب شده است."
+    },
+    "messages": {
+     "missing": {
+      "en": "The board has no shape.",
+      "fa": "شکل برد تعریف نشده است."
+     }
+    }
+   }
+  },
+  {
+   "id": "CFG-04",
+   "category": "configuration",
+   "severity": "info",
+   "title": {
+    "en": "Supply nets use the Default net class",
+    "fa": "نت‌های تغذیه در کلاس Default هستند"
+   },
+   "why": {
+    "en": "A class of their own lets KiCad hold supply tracks and vias to the size the current needs.",
+    "fa": "کلاس جداگانه باعث می‌شود KiCad خودش پهنای ترک و اندازهٔ ویای تغذیه را متناسب با جریان نگه دارد."
+   },
+   "fix": {
+    "en": "Create a power class in Board Setup, Net Classes, and assign the supply nets to it.",
+    "fa": "در Board Setup بخش Net Classes یک کلاس تغذیه بسازید و نت‌های تغذیه را به آن بدهید."
+   },
+   "messages": {
+    "default": {
+     "en": "Supply nets in the Default class with {width} mm tracks: {count} ({examples}).",
+     "fa": "{count} نت تغذیه در کلاس Default با ترک {width} میلی‌متر است ({examples})."
+    }
+   },
+   "rules": [
+    "B08",
+    "B15",
+    "I01"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "title": {
+     "en": "Supply nets have no net class of their own",
+     "fa": "نت‌های تغذیه کلاس جداگانه ندارند"
+    },
+    "why": {
+     "en": "A class of their own lets Altium's Width and Routing Via Style rules hold supply tracks and vias to the size the current needs.",
+     "fa": "کلاس جداگانه باعث می‌شود قواعد Width و Routing Via Style در آلتیوم پهنای ترک و اندازهٔ ویای تغذیه را متناسب با جریان نگه دارند."
+    },
+    "fix": {
+     "en": "Create a power class in Design > Classes, put the supply nets in it, and give it Width and Routing Via Style rules with InNetClass.",
+     "fa": "در Design > Classes یک کلاس تغذیه بسازید، نت‌های تغذیه را در آن بگذارید و با InNetClass برایش قواعد Width و Routing Via Style تعریف کنید."
+    },
+    "messages": {
+     "default": {
+      "en": "Supply nets under the general width rule, {width} mm preferred: {count} ({examples}).",
+      "fa": "{count} نت تغذیه فقط قاعدهٔ عمومی پهنا با مقدار ترجیحی {width} میلی‌متر دارد ({examples})."
+     }
+    }
+   }
+  },
+  {
+   "id": "CIR-01",
+   "category": "circuit",
+   "severity": "error",
+   "title": {
+    "en": "USB-C port without its CC resistors",
+    "fa": "پورت USB-C بدون مقاومت‌های CC"
+   },
+   "why": {
+    "en": "A USB-C source switches its 5 V on only when it finds a 5.1 kohm resistor on a CC pin. Without it a C-to-C cable gives no power; with both pins tied together, marked cables fail.",
+    "fa": "منبع USB-C فقط وقتی ۵ ولت را وصل می‌کند که روی پایهٔ CC مقاومت ۵٫۱ کیلواهم ببیند. بدون آن کابل دو سر C برق نمی‌دهد و اگر دو پایه به هم وصل باشند، کابل‌های تراشه‌دار کار نمی‌کنند."
+   },
+   "fix": {
+    "en": "Give CC1 and CC2 a 5.1 kohm resistor to ground each, or connect them to a port controller.",
+    "fa": "برای هرکدام از CC1 و CC2 یک مقاومت ۵٫۱ کیلواهم جداگانه به زمین بگذارید یا آن‌ها را به کنترلر پورت وصل کنید."
+   },
+   "messages": {
+    "bare": {
+     "en": "{connector}: {pins} have neither a resistor nor a controller.",
+     "fa": "{connector}: پایهٔ {pins} نه مقاومت دارد و نه کنترلر."
+    },
+    "tied": {
+     "en": "{connector}: CC1 and CC2 share the net {net}. Each needs a resistor of its own.",
+     "fa": "{connector}: پایه‌های CC1 و CC2 هر دو به نت {net} وصل‌اند. هرکدام مقاومت جداگانه می‌خواهد."
+    },
+    "value": {
+     "en": "{connector}: {pins} go to ground through {value} kohm; {limit} kohm is required, within 20 %.",
+     "fa": "{connector}: پایهٔ {pins} با {value} کیلواهم به زمین وصل است؛ {limit} کیلواهم با خطای حداکثر ۲۰ درصد لازم است."
+    }
+   },
+   "rules": [],
+   "limits": [
+    "usbc.rd"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "CIR-02",
+   "category": "circuit",
+   "severity": "warning",
+   "title": {
+    "en": "I2C bus without proper pull-ups",
+    "fa": "گذرگاه I2C بدون پول‌آپ مناسب"
+   },
+   "why": {
+    "en": "I2C parts only pull the lines low. Without a resistor to the supply the lines never go high; with too small a one the parts cannot pull them low.",
+    "fa": "قطعات I2C فقط می‌توانند خط را پایین بکشند. بدون مقاومت به تغذیه خط بالا نمی‌رود و با مقاومت خیلی کوچک قطعه نمی‌تواند آن را پایین بکشد."
+   },
+   "fix": {
+    "en": "Place one resistor per line, usually 2.2 to 10 kohm, to the supply of the bus. One pair serves the whole bus.",
+    "fa": "برای هر خط یک مقاومت، معمولاً ۲٫۲ تا ۱۰ کیلواهم، به تغذیهٔ همان گذرگاه بگذارید. یک جفت برای کل گذرگاه کافی است."
+   },
+   "messages": {
+    "missing": {
+     "en": "No pull-up resistor to a supply was found on {examples}.",
+     "fa": "روی {examples} مقاومت پول‌آپ به تغذیه پیدا نشد."
+    },
+    "strong": {
+     "en": "{net}: the pull-ups come to {value} kohm; at {voltage} V the bus needs at least {limit} kohm.",
+     "fa": "{net}: مجموع پول‌آپ‌ها {value} کیلواهم است؛ گذرگاه در {voltage} ولت دست‌کم {limit} کیلواهم می‌خواهد."
+    }
+   },
+   "rules": [],
+   "limits": [
+    "i2c.pullup"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "CIR-03",
+   "category": "circuit",
+   "severity": "info",
+   "title": {
+    "en": "Crystal without matching load capacitors",
+    "fa": "کریستال بدون خازن بار مناسب"
+   },
+   "why": {
+    "en": "A crystal keeps its frequency only with the capacitance it was made for. Without it the clock runs off or does not start.",
+    "fa": "کریستال فقط با ظرفیت باری که برایش ساخته شده فرکانس درست می‌دهد. بدون آن کلاک خطا دارد یا راه نمی‌افتد."
+   },
+   "fix": {
+    "en": "Place a capacitor from each side to ground: twice the crystal's load capacitance less the few pF of pins and tracks. Leave them out only where the chip has them inside.",
+    "fa": "از هر سر کریستال یک خازن به زمین بگذارید: دو برابر ظرفیت بار کریستال، منهای چند پیکوفاراد پایه و ترک. فقط وقتی تراشه خازن داخلی دارد حذفشان کنید."
+   },
+   "messages": {
+    "missing": {
+     "en": "{crystal}: no capacitor to ground was found on {examples}. Some chips have them inside; the datasheet says so.",
+     "fa": "{crystal}: روی {examples} خازنی به زمین پیدا نشد. بعضی تراشه‌ها آن را داخل خود دارند؛ دیتاشیت می‌گوید."
+    },
+    "uneven": {
+     "en": "{crystal}: its load capacitors differ, {value} pF against {limit} pF.",
+     "fa": "{crystal}: خازن‌های بار آن برابر نیستند، {value} پیکوفاراد در برابر {limit} پیکوفاراد."
+    }
+   },
+   "rules": [],
+   "limits": [
+    "crystal.load"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "CIR-04",
+   "category": "circuit",
+   "severity": "warning",
+   "title": {
+    "en": "LED without a series resistor",
+    "fa": "LED بدون مقاومت سری"
+   },
+   "why": {
+    "en": "An LED holds its voltage and takes whatever current it gets. Without a resistor the pin or the supply sets the current, not the design.",
+    "fa": "LED ولتاژ خودش را نگه می‌دارد و هر جریانی برسد می‌گیرد. بدون مقاومت، جریان را پایه یا تغذیه تعیین می‌کند، نه طراح."
+   },
+   "fix": {
+    "en": "Put a resistor in series: (supply - LED voltage) / wanted current. A driver with constant current outputs needs none.",
+    "fa": "یک مقاومت سری بگذارید: (ولتاژ تغذیه منهای ولتاژ LED) تقسیم بر جریان دلخواه. درایور جریان ثابت به آن نیاز ندارد."
+   },
+   "messages": {
+    "rails": {
+     "en": "{led} lies directly between {a} and {b}.",
+     "fa": "{led} مستقیم بین {a} و {b} قرار دارد."
+    },
+    "pin": {
+     "en": "{led}: {part} drives it without a resistor.",
+     "fa": "{led}: پایهٔ {part} آن را بدون مقاومت راه می‌اندازد."
+    }
+   },
+   "rules": [],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "CIR-05",
+   "category": "circuit",
+   "severity": "error",
+   "title": {
+    "en": "Supply pin of a chip not connected",
+    "fa": "پایهٔ تغذیهٔ تراشه وصل نیست"
+   },
+   "why": {
+    "en": "Every supply pin feeds its own part of the chip. One left open stops that part, or makes it draw current through another.",
+    "fa": "هر پایهٔ تغذیه بخشی از تراشه را تغذیه می‌کند. اگر یکی باز بماند آن بخش کار نمی‌کند یا از مسیر دیگری جریان می‌کشد."
+   },
+   "fix": {
+    "en": "Connect the pin, or mark it as unused in the schematic where the datasheet allows that.",
+    "fa": "پایه را وصل کنید، یا اگر دیتاشیت اجازه می‌دهد آن را در شماتیک به‌عنوان بی‌استفاده علامت بزنید."
+   },
+   "messages": {
+    "open": {
+     "en": "{part}: supply pins without a connection: {count} ({pins}).",
+     "fa": "{part}: {count} پایهٔ تغذیه اتصالی ندارد ({pins})."
+    }
+   },
+   "rules": [],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "fix": {
+     "en": "Connect the pin, or put a No ERC mark on it in the schematic where the datasheet allows leaving it open.",
+     "fa": "پایه را وصل کنید، یا اگر دیتاشیت باز ماندن آن را مجاز می‌داند در شماتیک روی آن علامت No ERC بگذارید."
+    }
+   }
+  },
+  {
+   "id": "CIR-06",
+   "category": "circuit",
+   "severity": "info",
+   "title": {
+    "en": "Bus without a termination resistor",
+    "fa": "گذرگاه بدون مقاومت پایانی"
+   },
+   "why": {
+    "en": "At an open end of the cable the signal is reflected and disturbs the next bits.",
+    "fa": "در سر باز کابل سیگنال برمی‌گردد و بیت‌های بعدی را خراب می‌کند."
+   },
+   "fix": {
+    "en": "Place 120 ohm between the two lines when this board sits at an end of the bus, with a jumper if it may sit anywhere.",
+    "fa": "اگر این برد در انتهای گذرگاه است ۱۲۰ اهم بین دو خط بگذارید و اگر جایش معلوم نیست آن را با جامپر قابل قطع کنید."
+   },
+   "messages": {
+    "none": {
+     "en": "{pair} ({interface}): no resistor joins the two lines. Both ends of the bus need {limit} ohm; a node in the middle needs none.",
+     "fa": "{pair} ({interface}): بین دو خط مقاومتی نیست. دو سر گذرگاه {limit} اهم می‌خواهد؛ گره میانی نیازی ندارد."
+    }
+   },
+   "rules": [],
+   "limits": [
+    "bus.termination"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "FAB-01",
+   "category": "fabrication",
+   "severity": "error",
+   "title": {
+    "en": "Track narrower than the manufacturer makes",
+    "fa": "ترک باریک‌تر از توان سازنده"
+   },
+   "why": {
+    "en": "Etching removes copper from the sides. Under the limit a track can thin out or break.",
+    "fa": "اسیدکاری از کناره‌ها هم مس برمی‌دارد. زیر حد سازنده، ترک نازک یا قطع می‌شود."
+   },
+   "fix": {
+    "en": "Widen the tracks, or choose a process with a finer limit.",
+    "fa": "ترک‌ها را پهن‌تر کنید یا فرایند ساخت دقیق‌تری انتخاب کنید."
+   },
+   "messages": {
+    "narrow": {
+     "en": "Tracks of {value} mm on {layer} ({count} pieces): {fab} needs at least {limit} mm.",
+     "fa": "{count} تکه ترک روی {layer} پهنای {value} میلی‌متر دارد؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
+    }
+   },
+   "rules": [
+    "B06",
+    "B16"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-02",
+   "category": "fabrication",
+   "severity": "error",
+   "title": {
+    "en": "Via smaller than the manufacturer makes",
+    "fa": "ویای کوچک‌تر از توان سازنده"
+   },
+   "why": {
+    "en": "The drill breaks or the barrel is not plated reliably.",
+    "fa": "مته می‌شکند یا دیوارهٔ سوراخ مطمئن آبکاری نمی‌شود."
+   },
+   "fix": {
+    "en": "Use a larger via class, or a process that lists this size.",
+    "fa": "کلاس ویای بزرگ‌تری به کار ببرید یا فرایندی انتخاب کنید که این اندازه را اعلام کرده است."
+   },
+   "messages": {
+    "drill": {
+     "en": "Vias with a {value} mm drill ({count}): {fab} drills from {limit} mm.",
+     "fa": "{count} ویا سوراخ {value} میلی‌متری دارد؛ {fab} از {limit} میلی‌متر به بالا سوراخ می‌کند."
+    },
+    "diameter": {
+     "en": "Vias {value} mm wide ({count}): {fab} needs at least {limit} mm.",
+     "fa": "{count} ویا قطر {value} میلی‌متر دارد؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
+    }
+   },
+   "rules": [
+    "B06",
+    "B27",
+    "V02"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-03",
+   "category": "fabrication",
+   "severity": "error",
+   "title": {
+    "en": "Annular ring too narrow",
+    "fa": "حلقهٔ مسی دور سوراخ باریک است"
+   },
+   "why": {
+    "en": "The drill wanders a little. With too little ring the hole breaks out of the pad and the connection weakens.",
+    "fa": "مته کمی جابه‌جا می‌شود. اگر حلقه کم باشد سوراخ از پد بیرون می‌زند و اتصال ضعیف می‌شود."
+   },
+   "fix": {
+    "en": "Enlarge the pad or reduce the hole.",
+    "fa": "پد را بزرگ‌تر یا سوراخ را کوچک‌تر کنید."
+   },
+   "messages": {
+    "via": {
+     "en": "Vias of {diameter}/{drill} mm ({count}) leave a ring of {value} mm: {fab} needs {limit} mm.",
+     "fa": "{count} ویا با اندازهٔ {diameter}/{drill} میلی‌متر حلقهٔ {value} میلی‌متری دارد؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
+    },
+    "pad": {
+     "en": "Plated pads with a ring of {value} mm or less ({count}: {examples}): {fab} needs {limit} mm.",
+     "fa": "{count} پد سوراخ‌دار حلقهٔ {value} میلی‌متر یا کمتر دارد ({examples})؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
+    },
+    "none": {
+     "en": "Plated holes without any copper ring ({count}: {examples}). Plating needs a ring to hold; make them unplated (NPTH) if they only locate a part, or give them a ring.",
+     "fa": "سوراخ آبکاری‌شده بدون حلقهٔ مسی ({count}: {examples}). آبکاری بدون حلقه نمی‌ماند؛ اگر فقط برای جاگذاری قطعه است آن را بدون آبکاری (NPTH) کنید، وگرنه حلقه بدهید."
+    }
+   },
+   "rules": [
+    "B06",
+    "B27"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-04",
+   "category": "fabrication",
+   "severity": "warning",
+   "title": {
+    "en": "Hole too deep for its diameter",
+    "fa": "سوراخ نسبت به ضخامت برد باریک است"
+   },
+   "why": {
+    "en": "Plating solution does not reach the middle of a deep, narrow hole, and the barrel cracks with temperature.",
+    "fa": "محلول آبکاری به وسط سوراخ عمیق و باریک نمی‌رسد و دیواره با تغییر دما ترک می‌خورد."
+   },
+   "fix": {
+    "en": "Use a larger drill or a thinner board.",
+    "fa": "متهٔ بزرگ‌تر یا برد نازک‌تر به کار ببرید."
+   },
+   "messages": {
+    "deep": {
+     "en": "Holes of {drill} mm ({count}) in a {thickness} mm board: depth to diameter is {value}, the limit is {limit}.",
+     "fa": "{count} سوراخ {drill} میلی‌متری در برد {thickness} میلی‌متری: نسبت عمق به قطر {value} است و حد آن {limit}."
+    }
+   },
+   "rules": [
+    "B06",
+    "V02"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-05",
+   "category": "fabrication",
+   "severity": "error",
+   "title": {
+    "en": "Holes too close together",
+    "fa": "سوراخ‌ها بیش از حد به هم نزدیک‌اند"
+   },
+   "why": {
+    "en": "The wall between two holes can break while drilling.",
+    "fa": "دیوارهٔ بین دو سوراخ هنگام سوراخ‌کاری می‌شکند."
+   },
+   "fix": {
+    "en": "Move the holes apart, or remove a via that is not needed.",
+    "fa": "سوراخ‌ها را از هم دور کنید یا ویای اضافه را حذف کنید."
+   },
+   "messages": {
+    "close": {
+     "en": "Holes closer together than {fab} allows ({count} pairs): the closest are {value} mm apart, {limit} mm is needed ({a}, {b}).",
+     "fa": "بین {count} جفت سوراخ کمتر از حد {fab} فاصله است؛ نزدیک‌ترین آنها {value} میلی‌متر فاصله دارند و {limit} میلی‌متر لازم است ({a}، {b})."
+    },
+    "same": {
+     "en": "Holes drilled twice at the same place ({count}: {examples}). Remove the duplicate pad or via.",
+     "fa": "سوراخ‌هایی که دو بار در یک نقطه تعریف شده‌اند ({count}: {examples}). پد یا ویای تکراری را حذف کنید."
+    }
+   },
+   "rules": [
+    "B06"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-06",
+   "category": "fabrication",
+   "severity": "error",
+   "title": {
+    "en": "Copper too close to the board edge",
+    "fa": "مس بیش از حد به لبهٔ برد نزدیک است"
+   },
+   "why": {
+    "en": "The router that cuts the board can tear the copper or leave it bare at the edge.",
+    "fa": "ابزار برش می‌تواند مس را پاره کند یا آن را در لبه بدون پوشش بگذارد."
+   },
+   "fix": {
+    "en": "Pull tracks and zones back from the edge, or set the copper to edge clearance in Board Setup and refill.",
+    "fa": "ترک‌ها و زون‌ها را از لبه عقب ببرید یا فاصلهٔ مس تا لبه را در Board Setup تنظیم و زون‌ها را دوباره پر کنید."
+   },
+   "messages": {
+    "near": {
+     "en": "Copper closer than {limit} mm to the board edge ({count} places): the closest is {value} mm ({what}).",
+     "fa": "{count} جزء مسی کمتر از {limit} میلی‌متر با لبهٔ برد فاصله دارد؛ نزدیک‌ترین {value} میلی‌متر است ({what})."
+    },
+    "over": {
+     "en": "Pads that reach over the board edge ({count}: {examples}). Right for an edge connector or castellations; order the board as such.",
+     "fa": "{count} پد از لبهٔ برد بیرون زده است ({examples}). برای کانکتور لبه‌ای یا نیم‌سوراخ درست است؛ در سفارش هم اعلام کنید."
+    }
+   },
+   "rules": [
+    "B05",
+    "B06",
+    "V05"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "fix": {
+     "en": "Pull tracks and polygons back from the edge, or set the Board Outline Clearance rule and repour.",
+     "fa": "ترک‌ها و پلیگون‌ها را از لبه عقب ببرید یا قاعدهٔ Board Outline Clearance را تنظیم و پلیگون‌ها را دوباره پر کنید."
+    }
+   }
+  },
+  {
+   "id": "FAB-07",
+   "category": "fabrication",
+   "severity": "info",
+   "title": {
+    "en": "Silkscreen text too small to read",
+    "fa": "نوشتهٔ چاپی ریزتر از حد خوانا"
+   },
+   "why": {
+    "en": "Small characters fill in or disappear in printing.",
+    "fa": "نویسه‌های ریز هنگام چاپ پر یا محو می‌شوند."
+   },
+   "fix": {
+    "en": "Enlarge the text or hide it. Edit, Edit Text and Graphics Properties changes all of them at once.",
+    "fa": "نوشته را بزرگ‌تر یا پنهان کنید. از منوی Edit گزینهٔ Edit Text and Graphics Properties همه را یکجا تغییر می‌دهد."
+   },
+   "messages": {
+    "height": {
+     "en": "Silkscreen texts lower than {limit} mm: {count}, the smallest {value} mm.",
+     "fa": "ارتفاع {count} نوشتهٔ چاپی کمتر از {limit} میلی‌متر است (کوچک‌ترین {value} میلی‌متر)."
+    },
+    "line": {
+     "en": "Silkscreen texts with lines thinner than {limit} mm: {count}, the thinnest {value} mm.",
+     "fa": "ضخامت خط {count} نوشتهٔ چاپی کمتر از {limit} میلی‌متر است (نازک‌ترین {value} میلی‌متر)."
+    }
+   },
+   "rules": [
+    "R04",
+    "R10"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "fix": {
+     "en": "Enlarge the text or hide it. Find Similar Objects and the Properties panel change all of them at once.",
+     "fa": "متن را بزرگ‌تر یا پنهان کنید. با Find Similar Objects و پنل Properties می‌توان همه را یکجا تغییر داد."
+    }
+   }
+  },
+  {
+   "id": "FAB-08",
+   "category": "fabrication",
+   "severity": "warning",
+   "title": {
+    "en": "Solder mask between pads too narrow",
+    "fa": "نوار ماسک لحیم بین پدها باریک است"
+   },
+   "why": {
+    "en": "A web under the limit is left out or peels off, and solder can bridge the pads.",
+    "fa": "نوار باریک‌تر از حد، حذف یا کنده می‌شود و لحیم می‌تواند دو پد را به هم وصل کند."
+   },
+   "fix": {
+    "en": "Reduce the mask expansion to 0, or narrow the pads as the part's datasheet allows.",
+    "fa": "انبساط ماسک را صفر کنید یا پدها را تا حد مجاز دیتاشیت باریک‌تر کنید."
+   },
+   "messages": {
+    "web": {
+     "en": "Gaps between neighbouring pads with less than {limit} mm of solder mask: {count}, the narrowest {value} mm ({examples}).",
+     "fa": "بین {count} جفت پد مجاور کمتر از {limit} میلی‌متر ماسک می‌ماند؛ باریک‌ترین {value} میلی‌متر است ({examples})."
+    }
+   },
+   "rules": [
+    "B03",
+    "D02",
+    "B06"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-09",
+   "category": "fabrication",
+   "severity": "warning",
+   "title": {
+    "en": "Open via in a solder pad",
+    "fa": "ویای باز داخل پد لحیم"
+   },
+   "why": {
+    "en": "Solder drains into the hole during reflow and the joint is left short of solder.",
+    "fa": "هنگام ریفلو لحیم به داخل سوراخ می‌رود و اتصال کم‌لحیم می‌ماند."
+   },
+   "fix": {
+    "en": "Move the via off the pad, or order filled and capped vias and mark them so in KiCad.",
+    "fa": "ویا را از پد بیرون ببرید یا ویای پرشده و درپوش‌دار سفارش دهید و همین را در KiCad مشخص کنید."
+   },
+   "messages": {
+    "open": {
+     "en": "Vias in surface-mount pads, not marked filled and capped: {count} ({examples}).",
+     "fa": "{count} ویا داخل پد SMD قرار دارد و به صورت پرشده و درپوش‌دار علامت نخورده است ({examples})."
+    }
+   },
+   "rules": [
+    "V03",
+    "V08",
+    "V09"
+   ],
+   "limits": [],
+   "metrics": [],
+   "altium": {
+    "fix": {
+     "en": "Move the via off the pad, or order filled and capped vias (IPC-4761 type VII) and set that type in the via's properties.",
+     "fa": "ویا را از پد بیرون ببرید یا ویای پرشده و درپوش‌دار (IPC-4761 نوع VII) سفارش دهید و همین نوع را در Properties ویا انتخاب کنید."
+    },
+    "messages": {
+     "open": {
+      "en": "Vias in surface-mount pads: {count} ({examples}). The file reader does not see whether they are filled and capped.",
+      "fa": "{count} ویا داخل پد نصب سطحی است ({examples}). پر و درپوش‌دار بودن آن‌ها از فایل خوانده نمی‌شود."
+     }
+    }
+   }
+  },
+  {
+   "id": "FAB-10",
+   "category": "fabrication",
+   "severity": "info",
+   "title": {
+    "en": "Copper unevenly spread over the layers",
+    "fa": "توزیع مس بین لایه‌ها نامتوازن است"
+   },
+   "why": {
+    "en": "Copper and laminate expand differently. A board with much more copper on one side can bow when it is soldered.",
+    "fa": "انبساط مس و فیبر متفاوت است. بردی که یک طرفش مس بسیار بیشتری دارد هنگام لحیم‌کاری خم می‌شود."
+   },
+   "fix": {
+    "en": "Pour ground on the emptier layer, or thin out the fuller one.",
+    "fa": "روی لایهٔ خالی‌تر زمین بریزید یا مس لایهٔ پرتر را کم کنید."
+   },
+   "messages": {
+    "uneven": {
+     "en": "Copper covers {first_percent}% of {first} but {second_percent}% of {second}.",
+     "fa": "مس {first_percent}٪ از {first} و فقط {second_percent}٪ از {second} را می‌پوشاند."
+    }
+   },
+   "rules": [
+    "B16",
+    "D04",
+    "K05"
+   ],
+   "limits": [
+    "ecss.copper_balance"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "FAB-11",
+   "category": "fabrication",
+   "severity": "info",
+   "title": {
+    "en": "Tracks meet at a sharp angle",
+    "fa": "برخورد ترک‌ها با زاویهٔ تند"
+   },
+   "why": {
+    "en": "The pocket inside an acute corner holds etchant. Modern lines cope with it; it is worth tidying where it costs nothing.",
+    "fa": "گوشهٔ تند محل ماندن محلول اسید است. خطوط امروزی معمولا مشکلی ندارند، ولی اگر هزینه‌ای ندارد بهتر است اصلاح شود."
+   },
+   "fix": {
+    "en": "Redraw the corner with two 45 degree bends.",
+    "fa": "گوشه را با دو خم ۴۵ درجه بازطراحی کنید."
+   },
+   "messages": {
+    "acute": {
+     "en": "Corners sharper than 90 degrees: {count}, the sharpest {value} degrees.",
+     "fa": "{count} گوشه تندتر از ۹۰ درجه است؛ تندترین {value} درجه."
+    }
+   },
+   "rules": [
+    "B16",
+    "S07"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-12",
+   "category": "fabrication",
+   "severity": "info",
+   "title": {
+    "en": "Small vias that cost extra",
+    "fa": "ویاهای ریز با هزینهٔ اضافه"
+   },
+   "why": {
+    "en": "Manufacturers charge more for small drills. A few of them set the price of the whole order.",
+    "fa": "سازنده‌ها برای متهٔ ریز پول بیشتری می‌گیرند و چند ویای ریز قیمت کل سفارش را بالا می‌برد."
+   },
+   "fix": {
+    "en": "Where there is room, replace them with vias of at least {drill} mm drill and {diameter} mm diameter.",
+    "fa": "هر جا فضا هست، آنها را با ویای حداقل {drill} میلی‌متر سوراخ و {diameter} میلی‌متر قطر عوض کنید."
+   },
+   "messages": {
+    "small": {
+     "en": "Vias in the extra-cost range (drill under {drill} mm or diameter under {diameter} mm): {count} of {total} ({sizes}).",
+     "fa": "{count} از {total} ویا ({sizes}) در محدودهٔ پرهزینه است: سوراخ کمتر از {drill} یا قطر کمتر از {diameter} میلی‌متر."
+    }
+   },
+   "rules": [
+    "CO04",
+    "CO05"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "FAB-13",
+   "category": "fabrication",
+   "severity": "warning",
+   "title": {
+    "en": "Slot or unplated hole under the manufacturer's minimum",
+    "fa": "شیار یا سوراخ بدون آبکاری کوچک‌تر از حد سازنده"
+   },
+   "why": {
+    "en": "The tool that makes it does not exist in this process.",
+    "fa": "ابزار ساخت آن در این فرایند وجود ندارد."
+   },
+   "fix": {
+    "en": "Widen the slot or hole.",
+    "fa": "شیار یا سوراخ را بزرگ‌تر کنید."
+   },
+   "messages": {
+    "slot": {
+     "en": "Plated slots {value} mm wide ({count}: {examples}): {fab} needs {limit} mm.",
+     "fa": "{count} شیار آبکاری‌شده پهنای {value} میلی‌متر دارد ({examples})؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
+    },
+    "npth": {
+     "en": "Unplated holes or slots {value} mm wide ({count}: {examples}): {fab} needs {limit} mm.",
+     "fa": "{count} سوراخ بدون آبکاری قطر {value} میلی‌متر دارد ({examples})؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
+    }
+   },
+   "rules": [
+    "B27",
+    "B06"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "PWR-01",
+   "category": "power",
+   "severity": "error",
+   "title": {
+    "en": "Track too narrow for its current",
+    "fa": "ترک برای جریان عبوری باریک است"
+   },
+   "why": {
+    "en": "A track heats with the square of its current. The width follows from current, copper thickness and the temperature rise you accept.",
+    "fa": "گرمای ترک با مربع جریان زیاد می‌شود. پهنای لازم از جریان، ضخامت مس و افزایش دمای مجاز به دست می‌آید."
+   },
+   "fix": {
+    "en": "Widen the narrow piece, run it as a zone, or share the current between layers.",
+    "fa": "تکهٔ باریک را پهن‌تر کنید، آن را به صورت زون بکشید یا جریان را بین چند لایه تقسیم کنید."
+   },
+   "messages": {
+    "narrow": {
+     "en": "{net} carries {current} A, but its copper between the source and the loads allows {capacity} A at {rise} C rise. Tightest piece: {value} mm on {layer}, it needs {limit} mm.",
+     "fa": "{net} جریان {current} آمپر دارد، ولی مس آن بین منبع و مصرف‌کننده‌ها با {rise} درجه افزایش دما فقط {capacity} آمپر را تحمل می‌کند. تنگ‌ترین تکه {value} میلی‌متر روی {layer} است و باید {limit} میلی‌متر باشد."
+    },
+    "unknown": {
+     "en": "No current is declared for {count} of the supply nets, so their tracks cannot be judged. Narrowest track and what it carries at {rise} C rise: {table}.",
+     "fa": "جریان {count} نت تغذیه اعلام نشده و پهنای ترک آنها قابل قضاوت نیست. باریک‌ترین ترک و جریان مجاز آن با {rise} درجه افزایش دما: {table}."
+    }
+   },
+   "rules": [
+    "P01",
+    "P02",
+    "P03",
+    "P11",
+    "P12"
+   ],
+   "limits": [
+    "ipc2152.fit",
+    "ipc2152.vacuum",
+    "ecss.temperature_rise",
+    "ecss.short_way"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "PWR-02",
+   "category": "power",
+   "severity": "warning",
+   "title": {
+    "en": "Too few vias where a supply changes layer",
+    "fa": "تعداد ویا در تغییر لایهٔ تغذیه کم است"
+   },
+   "why": {
+    "en": "The plated barrel is thin. One small via carries far less than the wide track that feeds it.",
+    "fa": "دیوارهٔ آبکاری نازک است و یک ویای کوچک بسیار کمتر از ترک پهن متصل به آن جریان می‌برد."
+   },
+   "fix": {
+    "en": "Add vias in parallel until their copper matches the track or the declared current.",
+    "fa": "ویاهای موازی اضافه کنید تا سطح مقطع آنها با ترک یا جریان اعلام‌شده برابر شود."
+   },
+   "messages": {
+    "current": {
+     "en": "{net} carries {current} A, but its vias at ({x}, {y}) allow {capacity} A. Vias there: {count}, needed: {limit}.",
+     "fa": "{net} جریان {current} آمپر را از {count} ویا در ({x}, {y}) می‌برد که {capacity} آمپر تحمل می‌کند؛ {limit} ویا لازم است."
+    },
+    "bottleneck": {
+     "en": "{net}: a {track} mm track changes layer at ({x}, {y}) with only {percent}% of its copper (vias: {count}).",
+     "fa": "{net}: ترک {track} میلی‌متری در ({x}, {y}) از {count} ویا رد می‌شود که فقط {percent}٪ سطح مقطع آن را دارد."
+    }
+   },
+   "rules": [
+    "P04",
+    "P11",
+    "P02"
+   ],
+   "limits": [
+    "ecss.via_as_track",
+    "ipc2152.fit",
+    "ecss.short_way"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "PWR-03",
+   "category": "power",
+   "severity": "warning",
+   "title": {
+    "en": "Decoupling capacitor far from its pin",
+    "fa": "خازن دکوپلینگ از پایهٔ تغذیه دور است"
+   },
+   "why": {
+    "en": "The capacitor feeds the chip during fast current steps. Every millimetre of loop adds inductance that slows it down.",
+    "fa": "خازن در تغییرات سریع جریان، چیپ را تغذیه می‌کند. هر میلی‌متر حلقهٔ اضافه اندوکتانس می‌افزاید و آن را کند می‌کند."
+   },
+   "fix": {
+    "en": "Move the capacitor beside the pin, with its ground via next to it.",
+    "fa": "خازن را کنار پایه ببرید و ویای زمین آن را هم کنارش بگذارید."
+   },
+   "messages": {
+    "far": {
+     "en": "{part} pin {pin} ({net}): the nearest capacitor is {cap} at {value} mm; aim for {preferred} mm, {limit} mm at most.",
+     "fa": "پایهٔ {pin} از {part} ({net}): نزدیک‌ترین خازن {cap} در فاصلهٔ {value} میلی‌متر است؛ هدف {preferred} و حداکثر {limit} میلی‌متر."
+    },
+    "missing": {
+     "en": "{part}: no suitable capacitor was found between {net} and ground.",
+     "fa": "{part}: بین {net} و زمین خازن مناسبی پیدا نشد."
+    }
+   },
+   "rules": [
+    "P06",
+    "P14",
+    "P34",
+    "B09"
+   ],
+   "limits": [
+    "decoupling.distance"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "PWR-04",
+   "category": "power",
+   "severity": "error",
+   "title": {
+    "en": "Spacing too small for the voltage",
+    "fa": "فاصلهٔ مس برای این ولتاژ کم است"
+   },
+   "why": {
+    "en": "The manufacturer's minimum clearance is for low voltages. Above about 30 V the spacing follows from the voltage.",
+    "fa": "حداقل فاصلهٔ سازنده برای ولتاژ پایین است. بالاتر از حدود ۳۰ ولت، فاصله از روی ولتاژ تعیین می‌شود."
+   },
+   "fix": {
+    "en": "Give the net a class with the listed clearance, then reroute what the design rules check reports.",
+    "fa": "نت را در کلاسی با فاصلهٔ ذکرشده بگذارید و هر چه DRC گزارش می‌کند اصلاح کنید."
+   },
+   "messages": {
+    "rule": {
+     "en": "{net} is at up to {voltage} V: IPC-2221C asks for {limit} mm on {where}, the project rule lets {value} mm through.",
+     "fa": "ولتاژ {net} تا {voltage} ولت است: IPC-2221C روی {where} فاصلهٔ {limit} میلی‌متر می‌خواهد ولی قاعدهٔ پروژه {value} میلی‌متر را مجاز می‌داند."
+    },
+    "copper": {
+     "en": "{net} and {other} differ by up to {voltage} V but come within {value} mm of each other on {layer}; IPC-2221C asks for {limit} mm.",
+     "fa": "اختلاف ولتاژ {net} و {other} تا {voltage} ولت است ولی روی {layer} تا {value} میلی‌متری هم رسیده‌اند؛ IPC-2221C فاصلهٔ {limit} میلی‌متر می‌خواهد."
+    },
+    "mains": {
+     "en": "{examples} look like mains nets. Their insulation follows the safety standard of the product, which this review cannot confirm. Declare the voltage and have the spacing checked by a qualified person.",
+     "fa": "{examples} شبیه نت برق شهر است. عایق‌بندی آن تابع استاندارد ایمنی محصول است و این ابزار نمی‌تواند تاییدش کند. ولتاژ را اعلام کنید و فاصله‌ها را به فرد صلاحیت‌دار بسپارید."
+    },
+    "mains_known": {
+     "en": "{examples} are mains nets. The spacing here covers functional insulation only; basic and reinforced insulation follow the safety standard of the product and need a qualified person.",
+     "fa": "{examples} نت برق شهر هستند. فاصله‌های این گزارش فقط عایق کارکردی را پوشش می‌دهد؛ عایق پایه و تقویت‌شده تابع استاندارد ایمنی محصول است و باید فرد صلاحیت‌دار تاییدش کند."
+    }
+   },
+   "rules": [
+    "P08",
+    "P02",
+    "P15"
+   ],
+   "limits": [
+    "ipc2221c.spacing",
+    "iec60664.creepage"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "PWR-05",
+   "category": "power",
+   "severity": "warning",
+   "title": {
+    "en": "Loop of a switching regulator is large",
+    "fa": "حلقهٔ رگولاتور سوئیچینگ بزرگ است"
+   },
+   "why": {
+    "en": "The input capacitor carries the pulsed current. The larger the loop to the chip, the more it rings and radiates.",
+    "fa": "جریان پالسی از خازن ورودی می‌گذرد. هر چه حلقهٔ آن تا چیپ بزرگ‌تر باشد نوسان و تشعشع بیشتر است."
+   },
+   "fix": {
+    "en": "Put the input capacitor directly at the supply and ground pins, and keep the switching node short.",
+    "fa": "خازن ورودی را چسبیده به پایه‌های تغذیه و زمین بگذارید و گرهٔ سوئیچینگ را کوتاه نگه دارید."
+   },
+   "messages": {
+    "input": {
+     "en": "{part}: the nearest input capacitor {cap} is {value} mm from pin {pin} ({net}); keep it under {limit} mm.",
+     "fa": "{part}: نزدیک‌ترین خازن ورودی {cap} تا پایهٔ {pin} ({net}) {value} میلی‌متر فاصله دارد؛ کمتر از {limit} میلی‌متر نگه دارید."
+    },
+    "node": {
+     "en": "{part}: the switching node {net} to {inductor} is {value} mm long; keep it under {limit} mm.",
+     "fa": "{part}: گرهٔ سوئیچینگ {net} تا {inductor} طول {value} میلی‌متر دارد؛ کمتر از {limit} میلی‌متر نگه دارید."
+    }
+   },
+   "rules": [
+    "P05",
+    "P10",
+    "P32",
+    "P20"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "PWR-06",
+   "category": "power",
+   "severity": "warning",
+   "title": {
+    "en": "Few thermal vias under a power pad",
+    "fa": "ویای حرارتی زیر پد کم است"
+   },
+   "why": {
+    "en": "The exposed pad is the main way out for heat. Vias carry it to the copper on the other layers.",
+    "fa": "پد زیرین مسیر اصلی خروج گرماست و ویاها گرما را به مس لایه‌های دیگر می‌رسانند."
+   },
+   "fix": {
+    "en": "Add 0.3 mm vias on a grid of about 1 mm inside the pad, joined to a plane.",
+    "fa": "داخل پد ویای ۰٫۳ میلی‌متری با فاصلهٔ حدود ۱ میلی‌متر بگذارید و به صفحهٔ مسی وصل کنید."
+   },
+   "messages": {
+    "none": {
+     "en": "{part}: the exposed pad of {width} x {height} mm has no via.",
+     "fa": "{part}: پد زیرین {width} در {height} میلی‌متر هیچ ویایی ندارد."
+    },
+    "few": {
+     "en": "{part}: the exposed pad of {width} x {height} mm has {value} vias; a 1 mm grid gives about {limit}.",
+     "fa": "{part}: پد زیرین {width} در {height} میلی‌متر {value} ویا دارد؛ شبکهٔ ۱ میلی‌متری حدود {limit} ویا می‌دهد."
+    }
+   },
+   "rules": [
+    "P04",
+    "TH04"
+   ],
+   "limits": [
+    "ti.thermal_vias"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "SIG-01",
+   "category": "signal",
+   "severity": "warning",
+   "title": {
+    "en": "Halves of a differential pair differ in length",
+    "fa": "دو نیمهٔ زوج تفاضلی هم‌طول نیستند"
+   },
+   "why": {
+    "en": "The halves then switch at different moments; the receiver sees less signal and the pair radiates.",
+    "fa": "دو نیمه در لحظه‌های متفاوت تغییر می‌کنند؛ گیرنده سیگنال کمتری می‌بیند و زوج تشعشع می‌کند."
+   },
+   "fix": {
+    "en": "Lengthen the short half near the place where the difference arises.",
+    "fa": "نیمهٔ کوتاه‌تر را نزدیک همان جایی که اختلاف به وجود آمده بلندتر کنید."
+   },
+   "messages": {
+    "skew": {
+     "en": "{pair} ({interface}): {net} is {value} mm longer than its partner, about {ps} ps; keep it within {limit} mm.",
+     "fa": "{pair} ({interface}): {net} به اندازهٔ {value} میلی‌متر (حدود {ps} پیکوثانیه) از نیمهٔ دیگر بلندتر است؛ حداکثر {limit} میلی‌متر."
+    }
+   },
+   "rules": [
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "limits": [
+    "pair.skew"
+   ],
+   "metrics": [
+    "pair-mismatch"
+   ]
+  },
+  {
+   "id": "SIG-02",
+   "category": "signal",
+   "severity": "info",
+   "title": {
+    "en": "Differential pair runs apart",
+    "fa": "زوج تفاضلی از هم جدا می‌شود"
+   },
+   "why": {
+    "en": "The impedance of the pair holds only while the two tracks run side by side at one gap.",
+    "fa": "امپدانس زوج فقط تا وقتی برقرار است که دو ترک کنار هم و با فاصلهٔ ثابت حرکت کنند."
+   },
+   "fix": {
+    "en": "Route the pair with KiCad's differential pair tool (key 6) and keep obstacles outside it.",
+    "fa": "زوج را با ابزار تفاضلی KiCad (کلید 6) مسیرکشی کنید و مانع را بین دو ترک نگذارید."
+   },
+   "messages": {
+    "apart": {
+     "en": "{pair} ({interface}): {value}% of its {length} mm runs side by side.",
+     "fa": "{pair} ({interface}): فقط {value}٪ از {length} میلی‌متر طول آن کنار هم است."
+    }
+   },
+   "rules": [
+    "S05",
+    "S08",
+    "S11"
+   ],
+   "limits": [],
+   "metrics": [
+    "pair-coupling"
+   ],
+   "altium": {
+    "fix": {
+     "en": "Route the pair with Interactive Differential Pair Routing and keep obstacles outside it.",
+     "fa": "زوج را با Interactive Differential Pair Routing مسیرکشی کنید و مانع را بین دو ترک نگذارید."
+    }
+   }
+  },
+  {
+   "id": "SIG-03",
+   "category": "signal",
+   "severity": "warning",
+   "title": {
+    "en": "Fast signal without a return path under it",
+    "fa": "سیگنال سریع بدون مسیر برگشت در زیر آن"
+   },
+   "why": {
+    "en": "The return current flows in the copper right under the track. Over a gap it has to go around, which rings and radiates.",
+    "fa": "جریان برگشت در مس درست زیر ترک حرکت می‌کند. روی شکاف باید دور بزند و این باعث نوسان و تشعشع می‌شود."
+   },
+   "fix": {
+    "en": "Close the gap in the plane, move the track, or move what cuts the plane.",
+    "fa": "شکاف صفحه را ببندید، ترک را جابه‌جا کنید یا آنچه صفحه را بریده جابه‌جا کنید."
+   },
+   "messages": {
+    "gap": {
+     "en": "{net} ({reason}): {value} mm of {length} mm has no plane over or under it; the longest gap is {longest} mm at ({x}, {y}).",
+     "fa": "{net} ({reason}): {value} از {length} میلی‌متر آن زیر یا روی خود صفحهٔ مرجع ندارد؛ بلندترین شکاف {longest} میلی‌متر در ({x}, {y}) است."
+    }
+   },
+   "rules": [
+    "S04",
+    "P07",
+    "S14"
+   ],
+   "limits": [
+    "ti.plane_reference"
+   ],
+   "metrics": [
+    "return-path"
+   ]
+  },
+  {
+   "id": "SIG-04",
+   "category": "signal",
+   "severity": "info",
+   "title": {
+    "en": "No ground via where a fast signal changes layer",
+    "fa": "نبود ویای زمین در محل تغییر لایهٔ سیگنال سریع"
+   },
+   "why": {
+    "en": "When the track changes layer its return current has to change too. A ground via beside it gives a short way.",
+    "fa": "وقتی ترک لایه عوض می‌کند جریان برگشت هم باید عوض شود. ویای زمین در کنار آن راه کوتاهی می‌سازد."
+   },
+   "fix": {
+    "en": "Place a ground via next to the signal via.",
+    "fa": "کنار ویای سیگنال یک ویای زمین بگذارید."
+   },
+   "messages": {
+    "far": {
+     "en": "{net} ({reason}) changes layer at ({x}, {y}); the nearest ground via is {value} mm away, {limit} mm at most is advised.",
+     "fa": "{net} ({reason}) در ({x}, {y}) لایه عوض می‌کند؛ نزدیک‌ترین ویای زمین {value} میلی‌متر دور است و حداکثر {limit} میلی‌متر توصیه می‌شود."
+    }
+   },
+   "rules": [
+    "S04",
+    "P07"
+   ],
+   "limits": [
+    "ti.return_via"
+   ],
+   "metrics": [
+    "return-path"
+   ]
+  },
+  {
+   "id": "SIG-05",
+   "category": "signal",
+   "severity": "warning",
+   "title": {
+    "en": "Crystal placement",
+    "fa": "جانمایی کریستال"
+   },
+   "why": {
+    "en": "The oscillator pins are weak and sensitive. Long tracks and foreign signals near them stop or disturb the clock.",
+    "fa": "پایه‌های اسیلاتور ضعیف و حساس‌اند. ترک بلند و سیگنال بیگانه در نزدیکی، کلاک را مختل می‌کند."
+   },
+   "fix": {
+    "en": "Put the crystal and its capacitors at the pins and keep other tracks out from under them.",
+    "fa": "کریستال و خازن‌هایش را کنار پایه‌ها بگذارید و ترک‌های دیگر را از زیر آن بیرون ببرید."
+   },
+   "messages": {
+    "distance": {
+     "en": "{crystal} is {value} mm from {part}; keep it under {limit} mm.",
+     "fa": "{crystal} تا {part} {value} میلی‌متر فاصله دارد؛ کمتر از {limit} میلی‌متر نگه دارید."
+    },
+    "foreign": {
+     "en": "Tracks of other nets under {crystal}: {count} ({examples}).",
+     "fa": "{count} ترک از نت‌های دیگر از زیر {crystal} رد می‌شود ({examples})."
+    }
+   },
+   "rules": [
+    "C02",
+    "I08",
+    "S13"
+   ],
+   "limits": [
+    "st.crystal"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "SIG-06",
+   "category": "signal",
+   "severity": "info",
+   "title": {
+    "en": "Fast signal runs close beside another",
+    "fa": "سیگنال سریع در مجاورت طولانی با سیگنال دیگر"
+   },
+   "why": {
+    "en": "Coupling grows with the length two tracks share and with how close they are.",
+    "fa": "تداخل با طول مجاورت و نزدیکی دو ترک زیاد می‌شود."
+   },
+   "fix": {
+    "en": "Spread the tracks, shorten the shared run, or change the layer of one of them.",
+    "fa": "ترک‌ها را از هم دور کنید، طول مشترک را کم کنید یا لایهٔ یکی را عوض کنید."
+   },
+   "messages": {
+    "parallel": {
+     "en": "{net} ({reason}) runs {value} mm beside {other} on {layer} with {gap} mm between them; {limit} mm is advised.",
+     "fa": "{net} ({reason}) به طول {value} میلی‌متر روی {layer} کنار {other} با فاصلهٔ {gap} میلی‌متر حرکت می‌کند؛ {limit} میلی‌متر توصیه می‌شود."
+    }
+   },
+   "rules": [
+    "S05",
+    "S12",
+    "SI05"
+   ],
+   "limits": [
+    "ti.high_speed_keepout"
+   ],
+   "metrics": [
+    "crosstalk"
+   ]
+  },
+  {
+   "id": "SIG-07",
+   "category": "signal",
+   "severity": "warning",
+   "title": {
+    "en": "Impedance of a line misses its target",
+    "fa": "امپدانس خط با هدف آن نمی‌خواند"
+   },
+   "why": {
+    "en": "Where the impedance changes, part of the signal turns back. Long or fast lines lose margin by it or fail their compliance test.",
+    "fa": "جایی که امپدانس عوض شود بخشی از سیگنال برمی‌گردد. خط بلند یا سریع حاشیهٔ اطمینان خود را از دست می‌دهد یا در آزمون انطباق رد می‌شود."
+   },
+   "fix": {
+    "en": "Enter the stackup your manufacturer really uses, then set width and spacing from it, or order the board with controlled impedance.",
+    "fa": "چیدمان لایه‌ای را که سازنده واقعاً استفاده می‌کند وارد کنید، سپس پهنا و فاصلهٔ ترک را از روی آن تعیین کنید یا برد را با کنترل امپدانس سفارش دهید."
+   },
+   "messages": {
+    "pair": {
+     "en": "{pair} ({interface}): about {value} ohm. The tracks are {width} mm wide and {gap} mm apart on {layer}, the plane is {height} mm away{beside}. {low} to {high} ohm is asked for.{advice}",
+     "fa": "{pair} ({interface}): حدود {value} اهم. ترک‌ها {width} میلی‌متر پهنا و {gap} میلی‌متر فاصله روی {layer} دارند و صفحهٔ مرجع {height} میلی‌متر دورتر است{beside}. {low} تا {high} اهم خواسته می‌شود.{advice}"
+    },
+    "single": {
+     "en": "{net}: about {value} ohm. The track is {width} mm wide on {layer}, the plane is {height} mm away{beside}. Antenna lines are {target} ohm.{advice}",
+     "fa": "{net}: حدود {value} اهم. ترک {width} میلی‌متر پهنا روی {layer} دارد و صفحهٔ مرجع {height} میلی‌متر دورتر است{beside}. خط آنتن {target} اهم است.{advice}"
+    }
+   },
+   "rules": [],
+   "limits": [
+    "line.impedance"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "EMC-01",
+   "category": "emc",
+   "severity": "warning",
+   "title": {
+    "en": "Connector without surge protection nearby",
+    "fa": "کانکتور بدون محافظ در نزدیکی"
+   },
+   "why": {
+    "en": "A discharge enters at the connector. The protector has to be the first part it meets.",
+    "fa": "تخلیهٔ الکترواستاتیک از کانکتور وارد می‌شود و محافظ باید اولین قطعه‌ای باشد که به آن می‌رسد."
+   },
+   "fix": {
+    "en": "Put a TVS or ESD array beside the connector, with a short way to ground.",
+    "fa": "TVS یا آرایهٔ ESD را کنار کانکتور و با مسیر کوتاه به زمین بگذارید."
+   },
+   "messages": {
+    "missing": {
+     "en": "{connector}: no protection part was recognised on {examples}.",
+     "fa": "{connector}: روی {examples} قطعهٔ محافظی شناسایی نشد."
+    },
+    "far": {
+     "en": "{connector}: {part} is {value} mm from the connector pin of {net}, farther than {protected} at {other} mm. The protector should come first.",
+     "fa": "{connector}: {part} تا پایهٔ کانکتور ({net}) {value} میلی‌متر فاصله دارد و دورتر از {protected} با {other} میلی‌متر است. محافظ باید اول باشد."
+    }
+   },
+   "rules": [
+    "E02",
+    "E06",
+    "I12",
+    "S13"
+   ],
+   "limits": [
+    "ti.esd_placement"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "EMC-02",
+   "category": "emc",
+   "severity": "warning",
+   "title": {
+    "en": "No continuous ground plane",
+    "fa": "صفحهٔ زمین پیوسته وجود ندارد"
+   },
+   "why": {
+    "en": "A plane gives every signal a short return and holds the ground of all parts at one level.",
+    "fa": "صفحهٔ زمین برای هر سیگنال راه برگشت کوتاه می‌سازد و زمین همهٔ قطعات را هم‌سطح نگه می‌دارد."
+   },
+   "fix": {
+    "en": "Pour ground on one layer and keep long tracks off it.",
+    "fa": "یک لایه را به زمین اختصاص دهید و ترک بلند از آن رد نکنید."
+   },
+   "messages": {
+    "none": {
+     "en": "There is no filled ground zone on any copper layer.",
+     "fa": "روی هیچ لایهٔ مسی زون زمین پرشده‌ای نیست."
+    },
+    "thin": {
+     "en": "The best ground layer is {layer} with {value}% of the board; aim for {limit}% or more.",
+     "fa": "بهترین لایهٔ زمین {layer} با پوشش {value}٪ سطح برد است؛ هدف {limit}٪ یا بیشتر است."
+    }
+   },
+   "rules": [
+    "P07",
+    "S14",
+    "E01"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "EMC-03",
+   "category": "emc",
+   "severity": "error",
+   "title": {
+    "en": "Radio module's antenna is not free",
+    "fa": "آنتن ماژول رادیویی فضای آزاد ندارد"
+   },
+   "why": {
+    "en": "Copper and laminate near a printed antenna detune it and cost range.",
+    "fa": "مس و فیبر نزدیک آنتن چاپی آن را از تنظیم خارج و برد رادیویی را کم می‌کند."
+   },
+   "fix": {
+    "en": "Let the antenna end stand at or over the board edge, with no copper within {limit} mm.",
+    "fa": "سر آنتن را روی لبه یا بیرون از برد بگذارید و تا {limit} میلی‌متر اطرافش مس نریزید."
+   },
+   "messages": {
+    "inside": {
+     "en": "{part}: its antenna end lies {value} mm inside the board.",
+     "fa": "{part}: سر آنتن {value} میلی‌متر داخل برد است."
+    },
+    "copper": {
+     "en": "{part}: {layer} has zone copper under the antenna.",
+     "fa": "{part}: روی {layer} زیر آنتن مس زون وجود دارد."
+    }
+   },
+   "rules": [
+    "Z19",
+    "I08",
+    "I35"
+   ],
+   "limits": [
+    "espressif.antenna"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "EMC-04",
+   "category": "emc",
+   "severity": "info",
+   "title": {
+    "en": "Ground layers tied by few vias",
+    "fa": "اتصال لایه‌های زمین با ویای کم"
+   },
+   "why": {
+    "en": "Pours on two layers act as one ground only near the vias that join them.",
+    "fa": "زمین دو لایه فقط در نزدیکی ویاهای اتصال، مثل یک زمین عمل می‌کند."
+   },
+   "fix": {
+    "en": "Add ground vias over the open areas and along the edges.",
+    "fa": "در سطح‌های خالی و کنار لبه‌ها ویای زمین اضافه کنید."
+   },
+   "messages": {
+    "sparse": {
+     "en": "Ground on {layers}: one spot is {value} mm from the nearest tie; aim for {limit} mm or less.",
+     "fa": "زمین روی {layers}: یک نقطه تا نزدیک‌ترین ویای اتصال {value} میلی‌متر فاصله دارد؛ هدف {limit} میلی‌متر یا کمتر است."
+    }
+   },
+   "rules": [
+    "S04",
+    "P07",
+    "I15"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "ASM-01",
+   "category": "assembly",
+   "severity": "warning",
+   "title": {
+    "en": "Through-hole pads joined solidly to a plane",
+    "fa": "پد پایه‌دار بدون رلیف حرارتی به صفحه وصل است"
+   },
+   "why": {
+    "en": "The plane draws the heat away and the joint does not fill with solder.",
+    "fa": "صفحهٔ مسی گرما را می‌کشد و سوراخ از لحیم پر نمی‌شود."
+   },
+   "fix": {
+    "en": "Set the zone or the pad to thermal relief. Keep the solid joint only where the current needs it.",
+    "fa": "اتصال زون یا پد را روی Thermal relief بگذارید و اتصال کامل را فقط برای جریان زیاد نگه دارید."
+   },
+   "messages": {
+    "solid": {
+     "en": "Through-hole pads joined to a zone without thermal relief: {count} ({examples}).",
+     "fa": "{count} پد پایه‌دار بدون رلیف حرارتی به زون وصل است ({examples})."
+    }
+   },
+   "rules": [
+    "D04",
+    "P11"
+   ],
+   "limits": [
+    "ecss.thermal_relief"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "ASM-02",
+   "category": "assembly",
+   "severity": "info",
+   "title": {
+    "en": "No fiducial marks for machine assembly",
+    "fa": "نبود فیدوشیال برای مونتاژ ماشینی"
+   },
+   "why": {
+    "en": "The placement machine aligns itself on bare copper dots.",
+    "fa": "دستگاه مونتاژ موقعیت خود را با نقطه‌های مسی بدون ماسک تنظیم می‌کند."
+   },
+   "fix": {
+    "en": "Add two or three 1 mm fiducials per populated side, unless the panel rails carry them.",
+    "fa": "در هر سمت دارای قطعه دو یا سه فیدوشیال ۱ میلی‌متری بگذارید، مگر روی حاشیهٔ پنل باشد."
+   },
+   "messages": {
+    "none": {
+     "en": "{side}: {count} surface-mount parts, {value} fiducials; {limit} are wanted.",
+     "fa": "سمت {side}: {count} قطعهٔ SMD و {value} فیدوشیال؛ {limit} عدد لازم است."
+    }
+   },
+   "rules": [
+    "B11",
+    "D05",
+    "D07"
+   ],
+   "limits": [
+    "fiducials"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "ASM-03",
+   "category": "assembly",
+   "severity": "info",
+   "title": {
+    "en": "Parts close to the board edge",
+    "fa": "قطعات نزدیک لبهٔ برد"
+   },
+   "why": {
+    "en": "The conveyor grips the edges, and separating a panel bends the board there.",
+    "fa": "نوار نقاله لبه‌ها را می‌گیرد و جدا کردن پنل، برد را در همان جا خم می‌کند."
+   },
+   "fix": {
+    "en": "Keep parts {limit} mm from two opposite edges, or order the board with panel rails.",
+    "fa": "قطعات را تا {limit} میلی‌متر از دو لبهٔ روبه‌رو دور نگه دارید یا برد را با حاشیهٔ پنل سفارش دهید."
+   },
+   "messages": {
+    "edge": {
+     "en": "No two opposite edges are free for the conveyor: parts within {limit} mm of an edge: {count} ({examples}).",
+     "fa": "هیچ دو لبهٔ روبه‌رویی برای نوار نقاله آزاد نیست: {count} قطعه در فاصلهٔ کمتر از {limit} میلی‌متر از لبه ({examples})."
+    }
+   },
+   "rules": [
+    "B05",
+    "D03",
+    "D05",
+    "D17"
+   ],
+   "limits": [
+    "ecss.edge_components"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "ASM-04",
+   "category": "assembly",
+   "severity": "info",
+   "title": {
+    "en": "Small parts with uneven copper on their pads",
+    "fa": "قطعات ریز با مس نابرابر روی دو پد"
+   },
+   "why": {
+    "en": "The pad with less copper melts first and pulls the part upright.",
+    "fa": "پدی که مس کمتری دارد زودتر ذوب می‌شود و قطعه را از یک سر بلند می‌کند."
+   },
+   "fix": {
+    "en": "Give both pads similar tracks and thermal relief.",
+    "fa": "به هر دو پد ترک مشابه و رلیف حرارتی بدهید."
+   },
+   "messages": {
+    "uneven": {
+     "en": "Small two-pad parts with one pad on solid or wide copper and the other on a narrow track: {count} ({examples}).",
+     "fa": "{count} قطعهٔ ریز دوپایه یک پد روی مس پهن و پد دیگر روی ترک باریک دارد ({examples})."
+    }
+   },
+   "rules": [
+    "B11",
+    "D04"
+   ],
+   "limits": [
+    "ecss.chip_track_ratio",
+    "ecss.fanout_symmetric"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "ASM-05",
+   "category": "assembly",
+   "severity": "info",
+   "title": {
+    "en": "Supply nets without a test point",
+    "fa": "نت تغذیه بدون نقطهٔ تست"
+   },
+   "why": {
+    "en": "The first question at bring-up is whether every rail is there.",
+    "fa": "اولین سوال هنگام راه‌اندازی این است که همهٔ ولتاژها برقرارند یا نه."
+   },
+   "fix": {
+    "en": "Add a test pad, or leave a via or pin of the net open for a probe.",
+    "fa": "یک پد تست بگذارید یا یک ویا یا پایه از آن نت را برای پراب آزاد بگذارید."
+   },
+   "messages": {
+    "none": {
+     "en": "Supply and ground nets without a test point, pin or connector to probe: {count} of {total} ({examples}).",
+     "fa": "{count} از {total} نت تغذیه و زمین نقطهٔ تست، پایه یا کانکتوری برای اندازه‌گیری ندارد ({examples})."
+    }
+   },
+   "rules": [
+    "D06",
+    "D16",
+    "B11"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "ASM-06",
+   "category": "assembly",
+   "severity": "info",
+   "title": {
+    "en": "Few parts on the second side",
+    "fa": "تعداد کمی قطعه در سمت دوم"
+   },
+   "why": {
+    "en": "Parts on both sides mean a second stencil and a second pass through the line.",
+    "fa": "قطعه در دو سمت یعنی استنسیل دوم و یک بار مونتاژ اضافه."
+   },
+   "fix": {
+    "en": "If they fit on the other side, moving them makes the board cheaper to assemble.",
+    "fa": "اگر در سمت دیگر جا می‌شوند، جابه‌جایی آنها هزینهٔ مونتاژ را کم می‌کند."
+   },
+   "messages": {
+    "few": {
+     "en": "{side}: only {count} of {total} surface-mount parts are on this side ({examples}).",
+     "fa": "سمت {side}: فقط {count} از {total} قطعهٔ SMD در این سمت است ({examples})."
+    }
+   },
+   "rules": [
+    "D04",
+    "CO05",
+    "D10"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "ASM-07",
+   "category": "assembly",
+   "severity": "warning",
+   "title": {
+    "en": "Copper under a screw head",
+    "fa": "مس زیر سر پیچ"
+   },
+   "why": {
+    "en": "Tightening the screw cuts through the solder mask and shorts what lies under it.",
+    "fa": "با سفت شدن پیچ، ماسک لحیم بریده می‌شود و ترک زیر آن اتصال کوتاه می‌کند."
+   },
+   "fix": {
+    "en": "Keep tracks and parts outside the screw head, or tie the copper there to ground on purpose.",
+    "fa": "ترک و قطعه را بیرون از محدودهٔ سر پیچ نگه دارید یا مس آنجا را عمدا به زمین وصل کنید."
+   },
+   "messages": {
+    "close": {
+     "en": "{hole}: {net} passes {value} mm from the hole edge on {layer}; a {screw} head with 0.5 mm margin needs {limit} mm.",
+     "fa": "{hole}: {net} روی {layer} از {value} میلی‌متری لبهٔ سوراخ رد می‌شود؛ سر پیچ {screw} با ۰٫۵ میلی‌متر حاشیه {limit} میلی‌متر می‌خواهد."
+    }
+   },
+   "rules": [
+    "B05",
+    "D08",
+    "D03"
+   ],
+   "limits": [
+    "ecss.screw_track"
+   ],
+   "metrics": []
+  },
+  {
+   "id": "ASM-08",
+   "category": "assembly",
+   "severity": "info",
+   "title": {
+    "en": "One value in several packages",
+    "fa": "یک مقدار در چند پکیج"
+   },
+   "why": {
+    "en": "Every extra reel costs set-up time and money.",
+    "fa": "هر نوار قطعهٔ اضافه زمان و هزینهٔ راه‌اندازی دارد."
+   },
+   "fix": {
+    "en": "Settle on one package for each value where the ratings allow it.",
+    "fa": "هر جا مشخصات اجازه می‌دهد، برای هر مقدار یک پکیج انتخاب کنید."
+   },
+   "messages": {
+    "packages": {
+     "en": "Values used in more than one package: {count} ({table}).",
+     "fa": "{count} مقدار در بیش از یک پکیج به کار رفته است: {table}."
+    }
+   },
+   "rules": [
+    "CO05",
+    "D09"
+   ],
+   "limits": [],
+   "metrics": []
+  },
+  {
+   "id": "RTE-01",
+   "category": "routing",
+   "severity": "info",
+   "title": {
+    "en": "Connections not routed yet",
+    "fa": "اتصال‌های مسیرکشی‌نشده"
+   },
+   "why": {
+    "en": "Crossing lines cost vias. Turning a part or swapping equivalent pins before routing removes them for free.",
+    "fa": "هر تقاطع یک یا دو ویا هزینه دارد. چرخاندن قطعه یا جابه‌جایی پایه‌های هم‌ارز پیش از مسیرکشی آن را رایگان حذف می‌کند."
+   },
+   "fix": {
+    "en": "Start with the parts named here: turn or move them until the crossings drop, then route.",
+    "fa": "از قطعه‌های نام‌برده شروع کنید: آنها را بچرخانید یا جابه‌جا کنید تا تقاطع‌ها کم شود، بعد مسیرکشی کنید."
+   },
+   "messages": {
+    "open": {
+     "en": "Open connections: {count}. Drawn straight they cross {crossings} times; most crossings involve {examples}.",
+     "fa": "{count} اتصال باز است. خطوط مستقیم آنها {crossings} بار همدیگر را قطع می‌کنند؛ بیشترین تقاطع مربوط به {examples} است."
+    },
+    "few": {
+     "en": "Open connections: {count} ({examples}).",
+     "fa": "{count} اتصال باز است ({examples})."
+    }
+   },
+   "rules": [
+    "B09",
+    "B12"
+   ],
+   "limits": [],
+   "metrics": [
+    "crossings",
+    "bus-inversions"
+   ]
+  },
+  {
+   "id": "RTE-02",
+   "category": "routing",
+   "severity": "info",
+   "title": {
+    "en": "Track takes a long way round",
+    "fa": "ترک مسیر طولانی رفته است"
+   },
+   "why": {
+    "en": "A detour adds resistance, delay and a larger loop, and takes room from other nets.",
+    "fa": "مسیر اضافه، مقاومت و تاخیر و حلقهٔ بزرگ‌تر می‌سازد و جای نت‌های دیگر را می‌گیرد."
+   },
+   "fix": {
+    "en": "Take it up and route it again now that the neighbours are in place.",
+    "fa": "حالا که مسیرهای اطراف مشخص شده‌اند، آن را پاک و دوباره مسیرکشی کنید."
+   },
+   "messages": {
+    "detour": {
+     "en": "{net}: {value} mm of track where the shortest tree is {limit} mm ({ratio} times).",
+     "fa": "{net}: {value} میلی‌متر ترک برای مسیری که کوتاه‌ترین حالتش {limit} میلی‌متر است ({ratio} برابر)."
+    }
+   },
+   "rules": [
+    "S07",
+    "S09"
+   ],
+   "limits": [],
+   "metrics": [
+    "detour"
+   ]
+  },
+  {
+   "id": "RTE-03",
+   "category": "routing",
+   "severity": "info",
+   "title": {
+    "en": "Many vias on one short connection",
+    "fa": "ویای زیاد روی یک اتصال کوتاه"
+   },
+   "why": {
+    "en": "Each via costs room and adds inductance and a break in the return path.",
+    "fa": "هر ویا جا می‌گیرد، اندوکتانس اضافه می‌کند و مسیر برگشت را می‌شکند."
+   },
+   "fix": {
+    "en": "Route it again on one or two layers.",
+    "fa": "آن را روی یک یا دو لایه دوباره مسیرکشی کنید."
+   },
+   "messages": {
+    "many": {
+     "en": "{net} joins two pads with {value} vias.",
+     "fa": "{net} دو پد را با {value} ویا به هم وصل می‌کند."
+    }
+   },
+   "rules": [
+    "S07",
+    "S08"
+   ],
+   "limits": [],
+   "metrics": [
+    "vias-per-net"
+   ]
+  }
+ ],
+ "notes": {
+  "nothing-to-check": {
+   "en": "Nothing on this board falls under this check.",
+   "fa": "چیزی در این برد مشمول این بررسی نیست."
+  },
+  "no-figure": {
+   "en": "The chosen manufacturer publishes no figure for this.",
+   "fa": "سازندهٔ انتخاب‌شده برای این مورد عددی منتشر نکرده است."
+  },
+  "zones-unfilled": {
+   "en": "Not judged: zones are not filled.",
+   "fa": "قضاوت نشد: زون‌ها پر نشده‌اند."
+  },
+  "no-outline": {
+   "en": "Not judged: the board has no closed outline.",
+   "fa": "قضاوت نشد: خط دور برد بسته نیست."
+  },
+  "no-project": {
+   "en": "Not judged: the .kicad_pro file was not available.",
+   "fa": "قضاوت نشد: فایل ‎.kicad_pro در دسترس نبود."
+  },
+  "not-routed": {
+   "en": "Not judged: these nets are not routed yet.",
+   "fa": "قضاوت نشد: این نت‌ها هنوز مسیرکشی نشده‌اند."
+  },
+  "single-layer": {
+   "en": "The board has one copper layer.",
+   "fa": "برد فقط یک لایهٔ مسی دارد."
+  },
+  "switched-off": {
+   "en": "Switched off in the profile.",
+   "fa": "در پروفایل غیرفعال شده است."
+  },
+  "hand-assembly": {
+   "en": "The profile says the board is assembled by hand.",
+   "fa": "در پروفایل مونتاژ دستی اعلام شده است."
+  },
+  "rails": {
+   "en": "The profile says the panel has rails.",
+   "fa": "در پروفایل حاشیهٔ پنل اعلام شده است."
+  },
+  "failed-to-run": {
+   "en": "The check stopped with an internal error: {error}",
+   "fa": "این بررسی با خطای داخلی متوقف شد: {error}"
+  },
+  "no-plane": {
+   "en": "Not judged: the board has no poured plane to refer to (see EMC-02).",
+   "fa": "قضاوت نشد: برد صفحهٔ مرجعی ندارد (EMC-02 را ببینید)."
+  },
+  "no-stackup": {
+   "en": "Not judged: the board file does not give the thickness of its layers.",
+   "fa": "قضاوت نشد: ضخامت لایه‌ها در فایل برد نیامده است."
+  },
+  "no-schematics": {
+   "en": "The board's schematics were not found, so pin types are unknown and supplies are recognised by their names only.",
+   "fa": "شماتیک این برد پیدا نشد؛ نوع پایه‌ها معلوم نیست و تغذیه‌ها فقط از روی نام شناخته می‌شوند."
+  },
+  "rules-not-read": {
+   "en": "These design rules have a scope this program does not read, so they were left out: {names}.",
+   "fa": "دامنهٔ این قواعد طراحی برای برنامه خوانا نبود و کنار گذاشته شدند: {names}."
+  },
+  "project-unreadable": {
+   "en": "The .kicad_pro file could not be read; net classes and constraints are missing.",
+   "fa": "فایل ‎.kicad_pro خوانده نشد؛ کلاس‌های نت و محدودیت‌ها در دسترس نیست."
+  },
+  "no-project-file": {
+   "en": "There is no .kicad_pro file beside the board; net classes and constraints are missing.",
+   "fa": "کنار برد فایل ‎.kicad_pro نیست؛ کلاس‌های نت و محدودیت‌ها در دسترس نیست."
+  }
+ }
+}
