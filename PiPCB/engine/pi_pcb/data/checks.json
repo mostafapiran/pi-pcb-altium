@@ -442,7 +442,7 @@
    },
    "messages": {
     "narrow": {
-     "en": "Tracks of {value} mm on {layer} ({count} pieces): {fab} needs at least {limit} mm.",
+     "en": "Tracks of {value} mm on {layer} (pieces: {count}): {fab} needs at least {limit} mm.",
      "fa": "{count} تکه ترک روی {layer} پهنای {value} میلی‌متر دارد؛ {fab} حداقل {limit} میلی‌متر لازم دارد."
     }
    },
@@ -571,7 +571,7 @@
    },
    "messages": {
     "close": {
-     "en": "Holes closer together than {fab} allows ({count} pairs): the closest are {value} mm apart, {limit} mm is needed ({a}, {b}).",
+     "en": "Holes closer together than {fab} allows (pairs: {count}): the closest are {value} mm apart, {limit} mm is needed ({a}, {b}).",
      "fa": "بین {count} جفت سوراخ کمتر از حد {fab} فاصله است؛ نزدیک‌ترین آنها {value} میلی‌متر فاصله دارند و {limit} میلی‌متر لازم است ({a}، {b})."
     },
     "same": {
@@ -603,7 +603,7 @@
    },
    "messages": {
     "near": {
-     "en": "Copper closer than {limit} mm to the board edge ({count} places): the closest is {value} mm ({what}).",
+     "en": "Copper closer than {limit} mm to the board edge (places: {count}): the closest is {value} mm ({what}).",
      "fa": "{count} جزء مسی کمتر از {limit} میلی‌متر با لبهٔ برد فاصله دارد؛ نزدیک‌ترین {value} میلی‌متر است ({what})."
     },
     "over": {
@@ -1077,7 +1077,7 @@
      "fa": "{part}: پد زیرین {width} در {height} میلی‌متر هیچ ویایی ندارد."
     },
     "few": {
-     "en": "{part}: the exposed pad of {width} x {height} mm has {value} vias; a 1 mm grid gives about {limit}.",
+     "en": "{part}: the exposed pad of {width} x {height} mm has too few vias: {value}, where a 1 mm grid gives about {limit}.",
      "fa": "{part}: پد زیرین {width} در {height} میلی‌متر {value} ویا دارد؛ شبکهٔ ۱ میلی‌متری حدود {limit} ویا می‌دهد."
     }
    },

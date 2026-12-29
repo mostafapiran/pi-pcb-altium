@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -98,7 +99,7 @@ def write_outputs(review, html=None, json_path=None, markdown=None, language=Non
     """Write the reports that were asked for; returns the paths written."""
     language = language or review.profile.language
     written = []
-    page = str(Path(html).resolve()) if html else ""
+    page = os.path.abspath(html) if html else ""
     for path, text, encoding in ((html, lambda: report.page(review), "utf-8"), (json_path, lambda: report.to_json(review), "utf-8"),
                                  (markdown, lambda: report.to_markdown(review, language), "utf-8"), (altium, lambda: report.to_altium(review, page), "ascii")):
         if path:

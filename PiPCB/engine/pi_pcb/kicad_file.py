@@ -34,7 +34,7 @@ def load_board(path):
     project = path.with_suffix(".kicad_pro")
     project_text = project.read_text(encoding="utf-8", errors="replace") if project.exists() else None
     board = board_from_text(text, project_text, source=str(path))
-    board.path = str(path.resolve())
+    board.path = os.path.abspath(path)          # not resolved: a mapped drive keeps the letter its user knows
     board.name = path.stem
     return board
 

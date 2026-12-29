@@ -14,6 +14,7 @@ Read with files of Altium Designer 10 to 24 and compared with KiCad's importer (
 from __future__ import annotations
 
 import math
+import os
 import re
 import struct
 from pathlib import Path
@@ -120,7 +121,7 @@ def load_board(path):
         raise BoardReadError(f"{path.name} is not a binary Altium board: {error}") from error
     except (struct.error, IndexError) as error:
         raise BoardReadError(f"{path.name} is damaged or of an unknown version ({type(error).__name__}: {error})") from error
-    board.path = str(path.resolve())
+    board.path = os.path.abspath(path)          # not resolved: a mapped drive keeps the letter its user knows
     board.name = path.stem
     return board
 
